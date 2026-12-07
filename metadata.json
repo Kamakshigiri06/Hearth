@@ -1,0 +1,6 @@
+{
+  "name": "Quiet Pages",
+  "description": "A minimal, offline-capable digital diary with 3D book animations, six aesthetic themes, manual date/time entries, and hand-drawn SVG stickers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

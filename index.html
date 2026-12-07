@@ -1,0 +1,4602 @@
+<!doctype html>
+<html lang="en" data-theme="cream">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hearth — Digital Diary</title>
+    <meta
+      name="description"
+      content="Hearth is a minimal, offline-capable digital diary with multiple books, 3D book animations, six aesthetic themes, manual date/time entries, and hand-drawn SVG stickers."
+    />
+    <meta property="og:title" content="Hearth — Digital Diary" />
+    <meta
+      property="og:description"
+      content="Hearth is a minimal, offline-capable digital diary with multiple books, 3D book animations, six aesthetic themes, manual date/time entries, and hand-drawn SVG stickers."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Optional Google Fonts with offline-safe system fallback stacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =========================================================
+         1. THEME VARIABLES (6 THEMES)
+         ========================================================= */
+      :root,
+      [data-theme="cream"] {
+        --bg-canvas: #f3ede2;
+        --bg-canvas-accent: #eae0cf;
+        --cover-color: #8b6b52;
+        --cover-spine: #6d503a;
+        --cover-trim: rgba(253, 248, 240, 0.28);
+        --cover-ink: #fdf8f0;
+        --page-color: #fbf6ec;
+        --page-edge: #efe6d5;
+        --line-color: rgba(139, 107, 82, 0.16);
+        --ink-color: #2f241c;
+        --ink-muted: #6b5849;
+        --accent: #7a5236;
+        --accent-soft: rgba(122, 82, 54, 0.12);
+        --accent-ink: #fdf8f0;
+        --surface: #fffcf7;
+        --border-subtle: rgba(110, 90, 75, 0.18);
+        --danger: #a63d3d;
+        --danger-soft: rgba(166, 61, 61, 0.1);
+        --shadow-book: 0 24px 56px -14px rgba(62, 42, 26, 0.22), 0 6px 18px -6px rgba(62, 42, 26, 0.12);
+        --shadow-popover: 0 14px 36px -8px rgba(47, 36, 28, 0.18);
+        --spine-shadow: rgba(65, 45, 28, 0.14);
+      }
+
+      [data-theme="blush"] {
+        --bg-canvas: #f8eff2;
+        --bg-canvas-accent: #f1e1e7;
+        --cover-color: #dfb2c0;
+        --cover-spine: #c593a3;
+        --cover-trim: rgba(61, 34, 43, 0.18);
+        --cover-ink: #382028;
+        --page-color: #fffafa;
+        --page-edge: #f5e6eb;
+        --line-color: rgba(184, 114, 136, 0.15);
+        --ink-color: #362229;
+        --ink-muted: #6e4f5a;
+        --accent: #a84b68;
+        --accent-soft: rgba(168, 75, 104, 0.11);
+        --accent-ink: #ffffff;
+        --surface: #ffffff;
+        --border-subtle: rgba(145, 92, 110, 0.2);
+        --danger: #b53d4a;
+        --danger-soft: rgba(181, 61, 74, 0.1);
+        --shadow-book: 0 24px 56px -14px rgba(105, 56, 72, 0.18), 0 6px 18px -6px rgba(105, 56, 72, 0.1);
+        --shadow-popover: 0 14px 36px -8px rgba(72, 38, 49, 0.16);
+        --spine-shadow: rgba(110, 62, 78, 0.13);
+      }
+
+      [data-theme="sage"] {
+        --bg-canvas: #edf2ec;
+        --bg-canvas-accent: #e0e8de;
+        --cover-color: #9cb69e;
+        --cover-spine: #7f9b81;
+        --cover-trim: rgba(29, 46, 31, 0.18);
+        --cover-ink: #1e2e20;
+        --page-color: #fbfdf9;
+        --page-edge: #e8efe6;
+        --line-color: rgba(98, 130, 101, 0.16);
+        --ink-color: #212e23;
+        --ink-muted: #516654;
+        --accent: #3d6b43;
+        --accent-soft: rgba(61, 107, 67, 0.11);
+        --accent-ink: #ffffff;
+        --surface: #ffffff;
+        --border-subtle: rgba(81, 108, 84, 0.2);
+        --danger: #ad4141;
+        --danger-soft: rgba(173, 65, 65, 0.1);
+        --shadow-book: 0 24px 56px -14px rgba(42, 64, 45, 0.18), 0 6px 18px -6px rgba(42, 64, 45, 0.1);
+        --shadow-popover: 0 14px 36px -8px rgba(34, 52, 36, 0.16);
+        --spine-shadow: rgba(45, 68, 48, 0.13);
+      }
+
+      [data-theme="lavender"] {
+        --bg-canvas: #f1eef7;
+        --bg-canvas-accent: #e5dff0;
+        --cover-color: #bdb0d6;
+        --cover-spine: #9f8fbd;
+        --cover-trim: rgba(39, 31, 56, 0.18);
+        --cover-ink: #271f38;
+        --page-color: #fcfaff;
+        --page-edge: #ece6f6;
+        --line-color: rgba(120, 102, 160, 0.16);
+        --ink-color: #292238;
+        --ink-muted: #5d5275;
+        --accent: #634c91;
+        --accent-soft: rgba(99, 76, 145, 0.11);
+        --accent-ink: #ffffff;
+        --surface: #ffffff;
+        --border-subtle: rgba(105, 88, 140, 0.2);
+        --danger: #b24052;
+        --danger-soft: rgba(178, 64, 82, 0.1);
+        --shadow-book: 0 24px 56px -14px rgba(62, 48, 92, 0.18), 0 6px 18px -6px rgba(62, 48, 92, 0.1);
+        --shadow-popover: 0 14px 36px -8px rgba(48, 36, 74, 0.16);
+        --spine-shadow: rgba(68, 52, 102, 0.13);
+      }
+
+      [data-theme="sky"] {
+        --bg-canvas: #ecf2f7;
+        --bg-canvas-accent: #deeaf3;
+        --cover-color: #97bbd6;
+        --cover-spine: #799fbe;
+        --cover-trim: rgba(24, 44, 61, 0.18);
+        --cover-ink: #182b3b;
+        --page-color: #fafcfe;
+        --page-edge: #e4edf5;
+        --line-color: rgba(88, 132, 168, 0.16);
+        --ink-color: #1c2b38;
+        --ink-muted: #4c6478;
+        --accent: #31648f;
+        --accent-soft: rgba(49, 100, 143, 0.11);
+        --accent-ink: #ffffff;
+        --surface: #ffffff;
+        --border-subtle: rgba(76, 106, 133, 0.2);
+        --danger: #b54242;
+        --danger-soft: rgba(181, 66, 66, 0.1);
+        --shadow-book: 0 24px 56px -14px rgba(34, 62, 86, 0.18), 0 6px 18px -6px rgba(34, 62, 86, 0.1);
+        --shadow-popover: 0 14px 36px -8px rgba(28, 49, 68, 0.16);
+        --spine-shadow: rgba(40, 72, 98, 0.13);
+      }
+
+      [data-theme="midnight"] {
+        --bg-canvas: #0f131b;
+        --bg-canvas-accent: #151b26;
+        --cover-color: #202838;
+        --cover-spine: #141925;
+        --cover-trim: rgba(226, 232, 244, 0.18);
+        --cover-ink: #eef2f9;
+        --page-color: #191f2d;
+        --page-edge: #141925;
+        --line-color: rgba(168, 184, 212, 0.13);
+        --ink-color: #edf1f8;
+        --ink-muted: #a9b5cc;
+        --accent: #91b4ff;
+        --accent-soft: rgba(145, 180, 255, 0.15);
+        --accent-ink: #0f1522;
+        --surface: #222a3b;
+        --border-subtle: rgba(214, 224, 245, 0.16);
+        --danger: #f08080;
+        --danger-soft: rgba(240, 128, 128, 0.14);
+        --shadow-book: 0 28px 64px -12px rgba(0, 0, 0, 0.65), 0 8px 22px -6px rgba(0, 0, 0, 0.45);
+        --shadow-popover: 0 18px 40px -8px rgba(0, 0, 0, 0.55);
+        --spine-shadow: rgba(0, 0, 0, 0.42);
+      }
+
+      /* =========================================================
+         2. BASE RESET & TYPOGRAPHY
+         ========================================================= */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      :root {
+        --font-ui: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --font-hand: "Caveat", "Bradley Hand", "Segoe Print", "Apple Chancery", cursive;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        font-family: var(--font-ui);
+        color: var(--ink-color);
+        background-color: var(--bg-canvas);
+        background-image:
+          radial-gradient(circle at 18% 12%, var(--bg-canvas-accent) 0%, transparent 48%),
+          radial-gradient(circle at 84% 88%, var(--bg-canvas-accent) 0%, transparent 52%);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        transition: background-color 0.25s ease, color 0.25s ease;
+      }
+
+      button,
+      input,
+      textarea {
+        font-family: inherit;
+        color: inherit;
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      /* =========================================================
+         3. APP LAYOUT & TOP BAR
+         ========================================================= */
+      .app-shell {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 12px 12px 24px;
+        gap: 12px;
+        overflow-x: clip;
+      }
+
+      .top-bar {
+        width: 100%;
+        max-width: 1040px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px 8px;
+        padding: 4px 2px;
+        position: relative;
+        z-index: 30;
+      }
+
+      .brand {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        min-width: 0;
+        flex-shrink: 1;
+      }
+
+      .brand-title {
+        font-family: var(--font-hand);
+        font-size: 1.32rem;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: 0.01em;
+        color: var(--ink-color);
+        white-space: nowrap;
+      }
+
+      .brand-book-name {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 110px;
+      }
+
+      .save-status {
+        font-size: 0.72rem;
+        color: var(--ink-muted);
+        opacity: 0;
+        transform: translateY(2px);
+        transition: opacity 0.22s ease, transform 0.22s ease;
+        white-space: nowrap;
+      }
+
+      .save-status.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 2px;
+        flex-shrink: 0;
+        margin-left: auto;
+      }
+
+      .icon-btn {
+        appearance: none;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--ink-color);
+        min-width: 34px;
+        min-height: 44px;
+        padding: 0 4px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+        white-space: nowrap;
+      }
+
+      .icon-btn:hover {
+        background-color: var(--accent-soft);
+      }
+
+      .icon-btn:active {
+        transform: scale(0.96);
+      }
+
+      .icon-btn[aria-expanded="true"],
+      .icon-btn.is-active {
+        background-color: var(--accent-soft);
+        border-color: var(--border-subtle);
+      }
+
+      .icon-btn.is-danger:hover {
+        background-color: var(--danger-soft);
+        color: var(--danger);
+      }
+
+      .btn-label {
+        display: none;
+      }
+
+      .icon-btn svg {
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+      }
+
+      /* =========================================================
+         4. PALETTE THEME MENU POPOVER
+         ========================================================= */
+      .palette-wrapper {
+        position: relative;
+      }
+
+      .theme-menu {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        width: 224px;
+        background-color: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 18px;
+        box-shadow: var(--shadow-popover);
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        z-index: 60;
+        transform-origin: top right;
+        animation: popIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      @keyframes popIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95) translateY(-4px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .theme-menu-heading {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        padding: 6px 10px 4px;
+      }
+
+      .theme-option {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        width: 100%;
+        min-height: 42px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink-color);
+        cursor: pointer;
+        text-align: left;
+        transition: background-color 0.14s ease;
+      }
+
+      .theme-option:hover {
+        background-color: var(--accent-soft);
+      }
+
+      .theme-option[aria-checked="true"] {
+        background-color: var(--accent-soft);
+        font-weight: 600;
+      }
+
+      .theme-swatch {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 1px solid var(--border-subtle);
+        position: relative;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .theme-swatch-split {
+        position: absolute;
+        inset: 0 0 0 50%;
+      }
+
+      .theme-check {
+        margin-left: auto;
+        width: 16px;
+        height: 16px;
+        color: var(--accent);
+        opacity: 0;
+      }
+
+      .theme-option[aria-checked="true"] .theme-check {
+        opacity: 1;
+      }
+
+      /* =========================================================
+         5. STICKER TRAY & SELECTED STICKER CONTROLS
+         ========================================================= */
+      .sticker-drawer {
+        width: 100%;
+        max-width: 1040px;
+        background-color: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 18px;
+        padding: 10px 14px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.08);
+      }
+
+      .sticker-tray-column {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1 1 320px;
+        min-width: 0;
+      }
+
+      .sticker-categories {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      .sticker-cat-btn {
+        appearance: none;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--ink-muted);
+        min-height: 32px;
+        padding: 4px 10px;
+        border-radius: 10px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+      }
+
+      .sticker-cat-btn:hover {
+        background-color: var(--accent-soft);
+        color: var(--ink-color);
+      }
+
+      .sticker-cat-btn[aria-pressed="true"] {
+        background-color: var(--accent-soft);
+        border-color: var(--border-subtle);
+        color: var(--ink-color);
+        font-weight: 600;
+      }
+
+      .sticker-tray-list {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      .sticker-tray-btn {
+        appearance: none;
+        border: 1px solid transparent;
+        background-color: var(--bg-canvas);
+        min-width: 48px;
+        min-height: 48px;
+        padding: 5px;
+        border-radius: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+        flex-shrink: 0;
+      }
+
+      .sticker-tray-btn:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+      }
+
+      .sticker-tray-btn:active {
+        transform: scale(0.94);
+      }
+
+      .sticker-tray-btn svg {
+        width: 36px;
+        height: 36px;
+        pointer-events: none;
+      }
+
+      .sticker-inspector {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-left: 8px;
+        border-left: 1px solid var(--border-subtle);
+        flex-wrap: wrap;
+      }
+
+      .sticker-control-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .sticker-inspector-label {
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+        white-space: nowrap;
+      }
+
+      .sticker-angle-value {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+        font-variant-numeric: tabular-nums;
+        min-width: 34px;
+      }
+
+      .sticker-size-slider {
+        width: 96px;
+        accent-color: var(--accent);
+        cursor: pointer;
+        min-height: 36px;
+      }
+
+      .sticker-delete-btn {
+        appearance: none;
+        border: 1px solid var(--border-subtle);
+        background-color: var(--danger-soft);
+        color: var(--danger);
+        min-height: 36px;
+        padding: 0 12px;
+        border-radius: 10px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity 0.15s ease, transform 0.12s ease;
+      }
+
+      .sticker-delete-btn:hover {
+        opacity: 0.9;
+      }
+
+      .sticker-delete-btn:active {
+        transform: scale(0.96);
+      }
+
+      /* =========================================================
+         6. BOOK STAGE & 3D COVER OPENING ANIMATION
+         ========================================================= */
+      .book-stage {
+        width: 100%;
+        max-width: 1040px;
+        flex: 1 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        perspective: 2200px;
+        overflow-x: clip;
+        padding: 4px 0 8px;
+      }
+
+      .closed-cover-view {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective: 2000px;
+      }
+
+      .book-cover {
+        width: min(100%, 420px);
+        min-height: 540px;
+        background-color: var(--cover-color);
+        color: var(--cover-ink);
+        border-radius: 12px 24px 24px 12px;
+        box-shadow: var(--shadow-book);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 44px 32px 40px 48px;
+        transform-origin: left center;
+        transform-style: preserve-3d;
+        backface-visibility: hidden;
+        background-image:
+          radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0),
+          radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 0);
+        background-size: 22px 22px;
+        background-position: 0 0, 11px 11px;
+        transition: transform 1.2s cubic-bezier(0.22, 0.82, 0.28, 1), opacity 0.45s ease;
+        will-change: transform, opacity;
+      }
+
+      /* Spine crease on left side of closed cover */
+      .book-cover::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 28px;
+        background: linear-gradient(
+          90deg,
+          var(--cover-spine) 0%,
+          rgba(0, 0, 0, 0.14) 72%,
+          rgba(255, 255, 255, 0.12) 88%,
+          transparent 100%
+        );
+        border-radius: 12px 0 0 12px;
+      }
+
+      /* Stitched inner frame on cover */
+      .book-cover::after {
+        content: "";
+        position: absolute;
+        inset: 14px 14px 14px 36px;
+        border: 1.5px dashed var(--cover-trim);
+        border-radius: 8px 16px 16px 8px;
+        pointer-events: none;
+      }
+
+      /* Ribbon bookmark peeking from bottom */
+      .cover-ribbon {
+        position: absolute;
+        bottom: -14px;
+        right: 48px;
+        width: 22px;
+        height: 32px;
+        background-color: var(--accent);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+        opacity: 0.9;
+      }
+
+      .cover-top-note {
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        opacity: 0.78;
+        position: relative;
+        z-index: 1;
+      }
+
+      .cover-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .cover-sticker-badge {
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.24);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+      }
+
+      .cover-sticker-badge svg {
+        width: 68px;
+        height: 68px;
+      }
+
+      .cover-title {
+        margin: 0;
+        font-family: var(--font-hand);
+        font-size: 2.5rem;
+        font-weight: 600;
+        line-height: 1.08;
+        text-wrap: balance;
+        word-break: break-word;
+        max-width: 15ch;
+      }
+
+      .cover-subtitle {
+        margin: 0;
+        font-size: 0.9rem;
+        opacity: 0.85;
+        max-width: 26ch;
+        line-height: 1.45;
+      }
+
+      .cover-rename-btn {
+        appearance: none;
+        border: 1px solid var(--cover-trim);
+        background: rgba(255, 255, 255, 0.14);
+        color: var(--cover-ink);
+        min-height: 36px;
+        padding: 6px 14px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: background-color 0.15s ease, transform 0.12s ease;
+      }
+
+      .cover-rename-btn:hover {
+        background: rgba(255, 255, 255, 0.24);
+      }
+
+      .cover-rename-btn:active {
+        transform: scale(0.97);
+      }
+
+      .cover-rename-btn svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      .open-book-btn {
+        appearance: none;
+        position: relative;
+        z-index: 2;
+        min-width: 148px;
+        min-height: 48px;
+        padding: 12px 28px;
+        border-radius: 999px;
+        border: 1.5px solid var(--cover-trim);
+        background-color: var(--page-color);
+        color: var(--ink-color);
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.28);
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      .open-book-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.32);
+      }
+
+      .open-book-btn:active {
+        transform: scale(0.97);
+      }
+
+      .book-cover.is-opening {
+        transform: rotateY(-172deg);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* =========================================================
+         7. OPEN DIARY BOOK & PAPER TEXTURE
+         ========================================================= */
+      .open-book-shell {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        opacity: 0;
+        transform: scale(0.985);
+        transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .open-book-shell.is-visible {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .book-binding {
+        width: 100%;
+        max-width: 540px;
+        background-color: var(--cover-color);
+        padding: 8px 8px 10px 10px;
+        border-radius: 16px 22px 22px 16px;
+        box-shadow: var(--shadow-book);
+        position: relative;
+      }
+
+      .book-spread {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        position: relative;
+        perspective: 1800px;
+        transform-style: preserve-3d;
+        border-radius: 12px 16px 16px 12px;
+      }
+
+      /* Shared realistic paper surface (CSS-only grain texture) */
+      .diary-page {
+        background-color: var(--page-color);
+        background-image:
+          radial-gradient(rgba(0, 0, 0, 0.028) 1px, transparent 0),
+          radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+        background-size: 18px 18px;
+        background-position: 0 0, 9px 9px;
+        color: var(--ink-color);
+        position: relative;
+        min-height: 520px;
+        padding: 20px 18px 22px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        border-radius: 12px 16px 16px 12px;
+        overflow: hidden;
+      }
+
+      /* Mobile left spine subtle shading */
+      .page-active {
+        box-shadow: inset 12px 0 18px -12px var(--spine-shadow);
+      }
+
+      /* Left page (desktop open book spread only) */
+      .page-left {
+        display: none;
+        border-radius: 16px 4px 4px 16px;
+        box-shadow: inset -14px 0 22px -12px var(--spine-shadow);
+        border-right: 1px solid var(--border-subtle);
+      }
+
+      .page-left.is-clickable-prev {
+        cursor: pointer;
+      }
+
+      .page-left.is-clickable-prev:hover .left-page-hint {
+        opacity: 1;
+      }
+
+      .page-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+        padding-top: 6px;
+        margin-top: auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      .page-footer-left {
+        justify-content: space-between;
+      }
+
+      .page-footer-number {
+        font-family: var(--font-hand);
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.02em;
+        user-select: none;
+      }
+
+      .left-page-hint {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+        opacity: 0.65;
+        transition: opacity 0.15s ease;
+        text-align: right;
+      }
+
+      /* Flyleaf / Contents on Page 1 left side */
+      .flyleaf {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        gap: 16px;
+      }
+
+      .flyleaf-plate {
+        padding: 16px 14px;
+        border: 1px solid var(--border-subtle);
+        border-radius: 14px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .flyleaf-title {
+        font-family: var(--font-hand);
+        font-size: 1.9rem;
+        font-weight: 600;
+        margin: 0;
+        line-height: 1.1;
+        word-break: break-word;
+      }
+
+      .flyleaf-sub {
+        margin: 0;
+        font-size: 0.84rem;
+        color: var(--ink-muted);
+      }
+
+      .flyleaf-rename-btn {
+        appearance: none;
+        border: 1px solid var(--border-subtle);
+        background: transparent;
+        color: var(--ink-muted);
+        min-height: 32px;
+        padding: 4px 10px;
+        border-radius: 10px;
+        font-size: 0.76rem;
+        font-weight: 500;
+        cursor: pointer;
+        margin-top: 2px;
+        transition: background-color 0.14s ease, color 0.14s ease;
+      }
+
+      .flyleaf-rename-btn:hover {
+        background-color: var(--accent-soft);
+        color: var(--ink-color);
+      }
+
+      .flyleaf-index-heading {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        margin: 4px 0 0;
+      }
+
+      .flyleaf-index-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        overflow-y: auto;
+        max-height: 310px;
+      }
+
+      .flyleaf-index-btn {
+        appearance: none;
+        width: 100%;
+        border: 0;
+        background: transparent;
+        padding: 8px 10px;
+        border-radius: 10px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: left;
+        cursor: pointer;
+        font-size: 0.86rem;
+        color: var(--ink-color);
+        transition: background-color 0.14s ease;
+      }
+
+      .flyleaf-index-btn:hover {
+        background-color: var(--accent-soft);
+      }
+
+      .flyleaf-index-btn[aria-current="page"] {
+        background-color: var(--accent-soft);
+        font-weight: 600;
+      }
+
+      .flyleaf-index-title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .flyleaf-index-meta {
+        font-size: 0.76rem;
+        color: var(--ink-muted);
+        flex-shrink: 0;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* =========================================================
+         8. PAGE FIELDS (MANUAL DATE, TIME, TITLE, LINED BODY)
+         ========================================================= */
+      .page-header-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border-subtle);
+        position: relative;
+        z-index: 2;
+      }
+
+      .field-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .field-group-date {
+        flex: 1 1 150px;
+        min-width: 0;
+      }
+
+      .field-group-time {
+        flex: 0 0 auto;
+      }
+
+      .field-label {
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+        flex-shrink: 0;
+      }
+
+      .page-input {
+        width: 100%;
+        min-height: 36px;
+        border: 0;
+        border-bottom: 1px dashed var(--border-subtle);
+        background: transparent;
+        padding: 4px 2px;
+        font-size: 0.9rem;
+        color: var(--ink-color);
+        border-radius: 4px 4px 0 0;
+        transition: border-color 0.15s ease;
+      }
+
+      .page-input::placeholder {
+        color: var(--ink-muted);
+        opacity: 0.72;
+      }
+
+      .page-input:focus {
+        border-bottom-color: var(--accent);
+      }
+
+      .page-time-input {
+        width: auto;
+        min-width: 104px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .page-title-input {
+        border: 0;
+        background: transparent;
+        width: 100%;
+        padding: 4px 2px;
+        font-family: var(--font-hand);
+        font-size: 1.85rem;
+        font-weight: 600;
+        line-height: 1.2;
+        color: var(--ink-color);
+        position: relative;
+        z-index: 2;
+      }
+
+      .page-title-input::placeholder {
+        color: var(--ink-muted);
+        opacity: 0.6;
+      }
+
+      .page-body-wrap {
+        position: relative;
+        flex: 1 1 auto;
+        display: flex;
+        min-height: 328px;
+      }
+
+      .page-body-textarea {
+        width: 100%;
+        min-height: 328px;
+        height: 100%;
+        border: 0;
+        resize: none;
+        background-color: transparent;
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          var(--line-color) 31px,
+          var(--line-color) 32px
+        );
+        background-attachment: local;
+        background-position: 0 2px;
+        font-family: var(--font-hand);
+        font-size: 1.38rem;
+        line-height: 32px;
+        padding: 2px 4px 12px 2px;
+        color: var(--ink-color);
+        position: relative;
+        z-index: 2;
+      }
+
+      .page-body-textarea::placeholder {
+        color: var(--ink-muted);
+        opacity: 0.58;
+      }
+
+      /* Read-only preview on Desktop Left Page */
+      .preview-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border-subtle);
+        font-size: 0.85rem;
+        color: var(--ink-muted);
+      }
+
+      .preview-title {
+        font-family: var(--font-hand);
+        font-size: 1.85rem;
+        font-weight: 600;
+        line-height: 1.2;
+        margin: 0;
+        color: var(--ink-color);
+        min-height: 2.2rem;
+      }
+
+      .preview-body {
+        flex: 1 1 auto;
+        font-family: var(--font-hand);
+        font-size: 1.38rem;
+        line-height: 32px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          var(--line-color) 31px,
+          var(--line-color) 32px
+        );
+        background-position: 0 2px;
+        padding: 2px 4px 16px 2px;
+        overflow: hidden;
+        color: var(--ink-color);
+      }
+
+      /* =========================================================
+         9. STICKER LAYER ON PAGE
+         ========================================================= */
+      .sticker-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 5;
+        overflow: hidden;
+      }
+
+      .placed-sticker {
+        position: absolute;
+        pointer-events: auto;
+        touch-action: none;
+        user-select: none;
+        cursor: grab;
+        border-radius: 14px;
+        padding: 4px;
+        overflow: visible;
+        transform: translate(-50%, -50%) rotate(0deg);
+        transition: box-shadow 0.15s ease, background-color 0.15s ease;
+      }
+
+      .placed-sticker:active {
+        cursor: grabbing;
+      }
+
+      .placed-sticker.is-selected {
+        background-color: var(--accent-soft);
+        box-shadow: 0 0 0 2px var(--accent);
+      }
+
+      .sticker-rotate-handle {
+        display: none;
+        position: absolute;
+        top: -28px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background-color: var(--surface);
+        border: 2px solid var(--accent);
+        color: var(--accent);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+        align-items: center;
+        justify-content: center;
+        cursor: grab;
+        touch-action: none;
+        z-index: 8;
+      }
+
+      .sticker-rotate-handle::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 6px;
+        background-color: var(--accent);
+      }
+
+      .sticker-rotate-handle svg {
+        width: 13px;
+        height: 13px;
+        pointer-events: none;
+      }
+
+      .placed-sticker.is-selected .sticker-rotate-handle {
+        display: inline-flex;
+      }
+
+      .placed-sticker > svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .sticker-layer.is-preview .placed-sticker {
+        pointer-events: none;
+      }
+
+      /* =========================================================
+         10. 3D PAGE FLIP OVERLAY (TRANSFORM & OPACITY ONLY)
+         ========================================================= */
+      .flip-overlay {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        pointer-events: none;
+        z-index: 20;
+        transform-style: preserve-3d;
+        transform-origin: left center;
+        will-change: transform, opacity;
+      }
+
+      .flip-face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        border-radius: 12px 16px 16px 12px;
+        background-color: var(--page-color);
+        background-image:
+          radial-gradient(rgba(0, 0, 0, 0.028) 1px, transparent 0),
+          repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 31px,
+            var(--line-color) 31px,
+            var(--line-color) 32px
+          );
+        background-size: 18px 18px, 100% 32px;
+        background-position: 0 0, 0 88px;
+        padding: 20px 18px 22px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+      }
+
+      .flip-face-back {
+        transform: rotateY(180deg);
+        border-radius: 16px 4px 4px 16px;
+        box-shadow: inset -14px 0 22px -12px var(--spine-shadow);
+      }
+
+      .flip-shadow-sweep {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.22) 0%,
+          rgba(0, 0, 0, 0.08) 45%,
+          transparent 100%
+        );
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .flip-overlay.flip-next {
+        animation: flipForward 0.8s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+      }
+
+      .flip-overlay.flip-next .flip-shadow-sweep {
+        animation: sweepOpacity 0.8s ease forwards;
+      }
+
+      .flip-overlay.flip-prev {
+        animation: flipBackward 0.8s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+      }
+
+      .flip-overlay.flip-prev .flip-shadow-sweep {
+        animation: sweepOpacity 0.8s ease forwards;
+      }
+
+      @keyframes flipForward {
+        0% {
+          transform: rotateY(0deg);
+          opacity: 1;
+        }
+        85% {
+          opacity: 1;
+        }
+        100% {
+          transform: rotateY(-180deg);
+          opacity: 0;
+        }
+      }
+
+      @keyframes flipBackward {
+        0% {
+          transform: rotateY(-180deg);
+          opacity: 0.9;
+        }
+        100% {
+          transform: rotateY(0deg);
+          opacity: 1;
+        }
+      }
+
+      @keyframes sweepOpacity {
+        0% {
+          opacity: 0;
+        }
+        45% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      /* =========================================================
+         11. BOTTOM NAVIGATION BAR
+         ========================================================= */
+      .page-nav-bar {
+        width: 100%;
+        max-width: 540px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 4px 2px;
+      }
+
+      .nav-btn {
+        appearance: none;
+        border: 1px solid var(--border-subtle);
+        background-color: var(--surface);
+        color: var(--ink-color);
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.16s ease, transform 0.12s ease, opacity 0.16s ease;
+        white-space: nowrap;
+      }
+
+      .nav-btn:hover:not(:disabled) {
+        background-color: var(--accent-soft);
+      }
+
+      .nav-btn:active:not(:disabled) {
+        transform: scale(0.97);
+      }
+
+      .nav-btn:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+      }
+
+      .nav-btn-primary {
+        background-color: var(--accent);
+        color: var(--accent-ink);
+        border-color: transparent;
+      }
+
+      .nav-btn-primary:hover:not(:disabled) {
+        background-color: var(--accent);
+        opacity: 0.92;
+      }
+
+      .nav-btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      .page-counter-btn {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink-muted);
+        min-height: 44px;
+        padding: 8px 12px;
+        border-radius: 12px;
+        font-size: 0.88rem;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .page-counter-btn:hover {
+        background-color: var(--accent-soft);
+        color: var(--ink-color);
+      }
+
+      /* =========================================================
+         12. IN-PAGE MODALS & TOAST FEEDBACK
+         ========================================================= */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(15, 18, 25, 0.48);
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 100;
+        animation: fadeIn 0.18s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .modal-card {
+        width: min(100%, 400px);
+        background-color: var(--surface);
+        color: var(--ink-color);
+        border: 1px solid var(--border-subtle);
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: var(--shadow-popover);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .modal-title {
+        margin: 0;
+        font-size: 1.12rem;
+        font-weight: 600;
+      }
+
+      .modal-text {
+        margin: 0;
+        font-size: 0.92rem;
+        line-height: 1.5;
+        color: var(--ink-muted);
+      }
+
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 6px;
+      }
+
+      .modal-btn {
+        appearance: none;
+        min-height: 42px;
+        padding: 9px 18px;
+        border-radius: 12px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid var(--border-subtle);
+        background: transparent;
+        color: var(--ink-color);
+        transition: background-color 0.15s ease, transform 0.12s ease;
+      }
+
+      .modal-btn:hover {
+        background-color: var(--accent-soft);
+      }
+
+      .modal-btn-danger {
+        border-color: transparent;
+        background-color: var(--danger);
+        color: #ffffff;
+      }
+
+      .modal-btn-danger:hover {
+        background-color: var(--danger);
+        opacity: 0.9;
+      }
+
+      .modal-btn-primary {
+        border-color: transparent;
+        background-color: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .modal-btn-primary:hover {
+        background-color: var(--accent);
+        opacity: 0.92;
+      }
+
+      .exit-screen {
+        width: min(100%, 420px);
+        background-color: var(--surface);
+        color: var(--ink-color);
+        border: 1px solid var(--border-subtle);
+        border-radius: 24px;
+        padding: 36px 28px;
+        box-shadow: var(--shadow-book);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+        animation: fadeIn 0.24s ease;
+      }
+
+      .exit-emblem {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background-color: var(--accent-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+      }
+
+      .exit-emblem svg {
+        width: 52px;
+        height: 52px;
+      }
+
+      .exit-title {
+        margin: 0;
+        font-family: var(--font-hand);
+        font-size: 2.1rem;
+        font-weight: 600;
+        line-height: 1.1;
+      }
+
+      .exit-desc {
+        margin: 0;
+        font-size: 0.92rem;
+        line-height: 1.5;
+        color: var(--ink-muted);
+        max-width: 32ch;
+      }
+
+      .index-modal-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        max-height: 300px;
+        overflow-y: auto;
+      }
+
+      /* Book naming forms & Collection modal */
+      .modal-card-wide {
+        width: min(100%, 480px);
+      }
+
+      .modal-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .modal-label {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+      }
+
+      .modal-input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-canvas);
+        color: var(--ink-color);
+        font-size: 0.95rem;
+        transition: border-color 0.15s ease;
+      }
+
+      .modal-input:focus {
+        border-color: var(--accent);
+      }
+
+      .sticker-picker-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .sticker-pick-btn {
+        appearance: none;
+        border: 1.5px solid var(--border-subtle);
+        background-color: var(--bg-canvas);
+        min-height: 52px;
+        padding: 6px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.12s ease;
+      }
+
+      .sticker-pick-btn:hover {
+        border-color: var(--accent);
+      }
+
+      .sticker-pick-btn[aria-pressed="true"] {
+        border-color: var(--accent);
+        background-color: var(--accent-soft);
+      }
+
+      .sticker-pick-btn svg {
+        width: 34px;
+        height: 34px;
+        pointer-events: none;
+      }
+
+      .collection-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .collection-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 340px;
+        overflow-y: auto;
+      }
+
+      .collection-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 16px;
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-canvas);
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .collection-item.is-active {
+        border-color: var(--accent);
+        background-color: var(--accent-soft);
+      }
+
+      .collection-thumb {
+        width: 42px;
+        height: 50px;
+        border-radius: 4px 10px 10px 4px;
+        background-color: var(--cover-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px;
+        flex-shrink: 0;
+        box-shadow: inset 6px 0 8px -4px rgba(0, 0, 0, 0.28);
+      }
+
+      .collection-thumb svg {
+        width: 26px;
+        height: 26px;
+      }
+
+      .collection-item-info {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .collection-item-title {
+        font-size: 0.94rem;
+        font-weight: 600;
+        color: var(--ink-color);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .collection-item-meta {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .collection-item-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+
+      .collection-action-btn {
+        appearance: none;
+        border: 1px solid var(--border-subtle);
+        background-color: var(--surface);
+        color: var(--ink-color);
+        min-height: 36px;
+        padding: 0 10px;
+        border-radius: 10px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.14s ease, color 0.14s ease;
+      }
+
+      .collection-action-btn:hover:not(:disabled) {
+        background-color: var(--accent-soft);
+      }
+
+      .collection-action-btn.is-primary {
+        background-color: var(--accent);
+        color: var(--accent-ink);
+        border-color: transparent;
+      }
+
+      .collection-action-btn.is-primary:hover:not(:disabled) {
+        opacity: 0.92;
+      }
+
+      .collection-action-btn.is-danger {
+        color: var(--danger);
+      }
+
+      .collection-action-btn.is-danger:hover:not(:disabled) {
+        background-color: var(--danger-soft);
+      }
+
+      .collection-action-btn:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+      }
+
+      .toast-banner {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%) translateY(12px);
+        background-color: var(--surface);
+        color: var(--ink-color);
+        border: 1px solid var(--border-subtle);
+        border-radius: 14px;
+        padding: 10px 18px;
+        font-size: 0.86rem;
+        font-weight: 500;
+        box-shadow: var(--shadow-popover);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        z-index: 120;
+        max-width: calc(100vw - 32px);
+        text-align: center;
+      }
+
+      .toast-banner.is-visible {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* =========================================================
+         13. DESKTOP TWO-PAGE OPEN BOOK BREAKPOINT (>= 860px)
+         ========================================================= */
+      @media (min-width: 480px) {
+        .brand-title {
+          font-size: 1.7rem;
+        }
+
+        .brand-book-name {
+          font-size: 0.84rem;
+          max-width: 170px;
+        }
+
+        .save-status {
+          font-size: 0.78rem;
+        }
+
+        .toolbar-actions {
+          gap: 4px;
+        }
+
+        .icon-btn {
+          min-width: 44px;
+          padding: 0 9px;
+        }
+
+        .icon-btn svg {
+          width: 18px;
+          height: 18px;
+        }
+      }
+
+      @media (min-width: 640px) {
+        .app-shell {
+          padding: 18px 24px 32px;
+          gap: 16px;
+        }
+
+        .btn-label {
+          display: inline;
+        }
+
+        .icon-btn {
+          padding: 0 8px;
+          font-size: 0.81rem;
+          gap: 5px;
+        }
+      }
+
+      @media (min-width: 860px) {
+        .book-binding {
+          max-width: 1040px;
+          padding: 12px;
+          border-radius: 22px;
+        }
+
+        .book-spread {
+          grid-template-columns: 1fr 1fr;
+          border-radius: 14px;
+        }
+
+        /* Center stitched spine crease */
+        .book-spread::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: 50%;
+          width: 24px;
+          transform: translateX(-50%);
+          background: linear-gradient(
+            90deg,
+            transparent 0%,
+            var(--spine-shadow) 48%,
+            rgba(0, 0, 0, 0.2) 50%,
+            var(--spine-shadow) 52%,
+            transparent 100%
+          );
+          pointer-events: none;
+          z-index: 15;
+        }
+
+        .page-left {
+          display: flex;
+          min-height: 580px;
+          padding: 26px 28px 26px 32px;
+        }
+
+        .page-active {
+          min-height: 580px;
+          padding: 26px 32px 26px 28px;
+          border-radius: 4px 16px 16px 4px;
+          box-shadow: inset 14px 0 22px -12px var(--spine-shadow);
+        }
+
+        .flip-overlay {
+          width: 50%;
+          left: 50%;
+          right: auto;
+        }
+
+        .flip-face {
+          border-radius: 4px 16px 16px 4px;
+          padding: 26px 32px 26px 28px;
+        }
+
+        .page-nav-bar {
+          max-width: 1040px;
+        }
+      }
+
+      /* =========================================================
+         14. REDUCED MOTION PREFERENCE
+         ========================================================= */
+      @media (prefers-reduced-motion: reduce) {
+        .book-cover {
+          transition: opacity 0.2s ease;
+        }
+
+        .book-cover.is-opening {
+          transform: none;
+          opacity: 0;
+        }
+
+        .open-book-shell {
+          transform: none;
+          transition: opacity 0.2s ease;
+        }
+
+        .flip-overlay.flip-next,
+        .flip-overlay.flip-prev {
+          animation: reducedFade 0.22s ease forwards;
+        }
+
+        .flip-overlay.flip-next .flip-shadow-sweep,
+        .flip-overlay.flip-prev .flip-shadow-sweep {
+          animation: none;
+          opacity: 0;
+        }
+
+        @keyframes reducedFade {
+          0% {
+            opacity: 0.9;
+          }
+          100% {
+            opacity: 0;
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- === TOP UTILITY BAR === -->
+      <header class="top-bar">
+        <div class="brand">
+          <span class="brand-title">Hearth</span>
+          <span id="activeBookBadge" class="brand-book-name"></span>
+          <span id="saveStatus" class="save-status" role="status" aria-live="polite">Saved</span>
+        </div>
+
+        <nav class="toolbar-actions" aria-label="Diary tools">
+          <!-- Save Entry Now -->
+          <button
+            type="button"
+            id="saveNowBtn"
+            class="icon-btn"
+            aria-label="Save entry now"
+            title="Save now"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+              <polyline points="17 21 17 13 7 13 7 21" />
+              <polyline points="7 3 7 8 15 8" />
+            </svg>
+            <span class="btn-label">Save</span>
+          </button>
+
+          <!-- Sticker Tray Toggle -->
+          <button
+            type="button"
+            id="toggleStickersBtn"
+            class="icon-btn"
+            aria-label="Toggle sticker tray"
+            aria-expanded="false"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z" />
+              <path d="M14 3v4a2 2 0 0 0 2 2h4" />
+              <circle cx="9.5" cy="12.5" r="1" fill="currentColor" stroke="none" />
+              <circle cx="14.5" cy="12.5" r="1" fill="currentColor" stroke="none" />
+              <path d="M9.5 15.5a3.5 3.5 0 0 0 5 0" />
+            </svg>
+            <span class="btn-label">Stickers</span>
+          </button>
+
+          <!-- New Book -->
+          <button
+            type="button"
+            id="newBookBtn"
+            class="icon-btn"
+            aria-label="Create a new book"
+            title="New book"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              <line x1="12" y1="7" x2="12" y2="13" />
+              <line x1="9" y1="10" x2="15" y2="10" />
+            </svg>
+            <span class="btn-label">New Book</span>
+          </button>
+
+          <!-- Book Collection -->
+          <button
+            type="button"
+            id="collectionBtn"
+            class="icon-btn"
+            aria-label="Open book collection"
+            title="Collection"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m16 6 4 14" />
+              <path d="M12 6v14" />
+              <path d="M8 8v12" />
+              <path d="M4 4v16" />
+            </svg>
+            <span class="btn-label">Collection</span>
+          </button>
+
+          <!-- Palette Theme Menu -->
+          <div class="palette-wrapper">
+            <button
+              type="button"
+              id="paletteBtn"
+              class="icon-btn"
+              aria-label="Choose diary theme"
+              aria-haspopup="menu"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="13.5" cy="6.5" r="1.2" fill="currentColor" stroke="none" />
+                <circle cx="17.5" cy="10.5" r="1.2" fill="currentColor" stroke="none" />
+                <circle cx="8.5" cy="7.5" r="1.2" fill="currentColor" stroke="none" />
+                <circle cx="6.5" cy="12.5" r="1.2" fill="currentColor" stroke="none" />
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+              </svg>
+              <span class="btn-label">Theme</span>
+            </button>
+
+            <div id="themeMenu" class="theme-menu" role="menu" aria-label="Diary themes" hidden>
+              <div class="theme-menu-heading">Select Theme</div>
+            </div>
+          </div>
+
+          <!-- Export JSON -->
+          <button
+            type="button"
+            id="exportBtn"
+            class="icon-btn"
+            aria-label="Export diary as JSON"
+            title="Export backup"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span class="btn-label">Export</span>
+          </button>
+
+          <!-- Import JSON -->
+          <button
+            type="button"
+            id="importBtn"
+            class="icon-btn"
+            aria-label="Import diary from JSON"
+            title="Import backup"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span class="btn-label">Import</span>
+          </button>
+          <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+
+          <!-- Delete Current Page -->
+          <button
+            type="button"
+            id="deletePageBtn"
+            class="icon-btn is-danger"
+            aria-label="Delete current page"
+            title="Delete page"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            </svg>
+            <span class="btn-label">Delete</span>
+          </button>
+
+          <!-- Close Back to Cover -->
+          <button
+            type="button"
+            id="closeBookBtn"
+            class="icon-btn"
+            aria-label="Close diary cover"
+            title="Close cover"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            </svg>
+          </button>
+
+          <!-- Exit Application -->
+          <button
+            type="button"
+            id="exitAppBtn"
+            class="icon-btn is-danger"
+            aria-label="Exit application"
+            title="Exit"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span class="btn-label">Exit</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- === STICKER TRAY & INSPECTOR === -->
+      <section id="stickerDrawer" class="sticker-drawer" aria-label="Stickers" hidden>
+        <div class="sticker-tray-column">
+          <div id="stickerCategories" class="sticker-categories" role="group" aria-label="Sticker categories">
+            <button type="button" class="sticker-cat-btn" data-category="all" aria-pressed="true">All</button>
+            <button type="button" class="sticker-cat-btn" data-category="critters" aria-pressed="false">Critters</button>
+            <button type="button" class="sticker-cat-btn" data-category="flowers" aria-pressed="false">Flowers</button>
+            <button type="button" class="sticker-cat-btn" data-category="stars" aria-pressed="false">Stars</button>
+            <button type="button" class="sticker-cat-btn" data-category="food" aria-pressed="false">Food</button>
+          </div>
+          <div id="stickerTrayList" class="sticker-tray-list" role="group" aria-label="Add a sticker"></div>
+        </div>
+
+        <div id="stickerInspector" class="sticker-inspector" hidden>
+          <div class="sticker-control-group">
+            <label for="stickerSizeInput" class="sticker-inspector-label">Size</label>
+            <input
+              type="range"
+              id="stickerSizeInput"
+              class="sticker-size-slider"
+              min="44"
+              max="160"
+              value="84"
+              aria-label="Resize selected sticker"
+            />
+          </div>
+          <div class="sticker-control-group">
+            <label for="stickerRotateInput" class="sticker-inspector-label">Rotate</label>
+            <input
+              type="range"
+              id="stickerRotateInput"
+              class="sticker-size-slider"
+              min="0"
+              max="360"
+              value="0"
+              aria-label="Rotate selected sticker 360 degrees"
+            />
+            <span id="stickerRotateValue" class="sticker-angle-value">0°</span>
+          </div>
+          <button
+            type="button"
+            id="removeStickerBtn"
+            class="sticker-delete-btn"
+            aria-label="Remove selected sticker"
+          >
+            Remove
+          </button>
+        </div>
+      </section>
+
+      <!-- === MAIN BOOK STAGE === -->
+      <main class="book-stage">
+        <!-- CLOSED BOOK COVER (INITIAL VIEW) -->
+        <section id="closedCoverView" class="closed-cover-view" aria-label="Diary cover">
+          <div id="bookCover" class="book-cover">
+            <span class="cover-top-note">HEARTH JOURNAL</span>
+
+            <div class="cover-center">
+              <div id="coverStickerBadge" class="cover-sticker-badge" aria-hidden="true"></div>
+              <h1 id="coverBookTitle" class="cover-title">My First Book</h1>
+              <p id="coverBookMeta" class="cover-subtitle">1 page · Saved safely on this device.</p>
+              <button type="button" id="coverRenameBtn" class="cover-rename-btn" aria-label="Name or rename this book">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                </svg>
+                <span>Rename book</span>
+              </button>
+            </div>
+
+            <button type="button" id="openBookBtn" class="open-book-btn">Open</button>
+            <span class="cover-ribbon" aria-hidden="true"></span>
+          </div>
+        </section>
+
+        <!-- OPEN BOOK SPREAD -->
+        <section id="openBookShell" class="open-book-shell" aria-label="Open diary" hidden>
+          <div class="book-binding">
+            <div id="bookSpread" class="book-spread">
+              <!-- LEFT SIDE (DESKTOP): FLYLEAF / PREVIOUS PAGE -->
+              <aside id="leftPage" class="diary-page page-left" aria-label="Left diary page"></aside>
+
+              <!-- RIGHT SIDE (DESKTOP) / SINGLE PAGE (MOBILE): ACTIVE EDITABLE PAGE -->
+              <article id="activePage" class="diary-page page-active" aria-label="Current diary page">
+                <div class="page-header-row">
+                  <div class="field-group field-group-date">
+                    <label for="pageDateInput" class="field-label">Date</label>
+                    <input
+                      type="text"
+                      id="pageDateInput"
+                      class="page-input"
+                      placeholder="e.g. “12 March” or “Day 3”"
+                      autocomplete="off"
+                    />
+                  </div>
+                  <div class="field-group field-group-time">
+                    <label for="pageTimeInput" class="field-label">Time</label>
+                    <input
+                      type="time"
+                      id="pageTimeInput"
+                      class="page-input page-time-input"
+                      aria-label="Entry time"
+                    />
+                  </div>
+                </div>
+
+                <input
+                  type="text"
+                  id="pageTitleInput"
+                  class="page-title-input"
+                  placeholder="Title this page…"
+                  aria-label="Page title"
+                  autocomplete="off"
+                />
+
+                <div class="page-body-wrap">
+                  <textarea
+                    id="pageBodyInput"
+                    class="page-body-textarea"
+                    placeholder="Write today’s thoughts here…"
+                    aria-label="Diary entry body"
+                  ></textarea>
+                </div>
+
+                <div class="page-footer">
+                  <span id="activePageNumber" class="page-footer-number">Page 1</span>
+                </div>
+
+                <div id="activeStickerLayer" class="sticker-layer" aria-label="Page stickers"></div>
+              </article>
+
+              <!-- 3D PAGE FLIP LEAF OVERLAY -->
+              <div id="flipOverlay" class="flip-overlay" hidden aria-hidden="true">
+                <div class="flip-face">
+                  <div id="flipFrontContent"></div>
+                  <div class="flip-shadow-sweep"></div>
+                </div>
+                <div class="flip-face flip-face-back">
+                  <div class="flip-shadow-sweep"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PAGE NAVIGATION BAR -->
+          <nav class="page-nav-bar" aria-label="Page navigation">
+            <button type="button" id="prevPageBtn" class="nav-btn" aria-label="Previous page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+              <span>Previous</span>
+            </button>
+
+            <button
+              type="button"
+              id="pageCounterBtn"
+              class="page-counter-btn"
+              aria-label="View all pages"
+              title="Jump to a page"
+            >
+              Page 1 of 1
+            </button>
+
+            <button type="button" id="nextPageBtn" class="nav-btn nav-btn-primary" aria-label="Next page">
+              <span>Next</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </nav>
+        </section>
+
+        <!-- EXITED APPLICATION SCREEN -->
+        <section id="exitScreen" class="exit-screen" aria-label="Exited Hearth" hidden>
+          <div id="exitEmblem" class="exit-emblem" aria-hidden="true"></div>
+          <h1 class="exit-title">You’ve exited Hearth</h1>
+          <p class="exit-desc">
+            Your books, entries, and stickers are safely saved on this device. You can close this tab whenever you’re ready.
+          </p>
+          <button type="button" id="reopenAppBtn" class="open-book-btn">Reopen Hearth</button>
+        </section>
+      </main>
+    </div>
+
+    <!-- === NEW BOOK MODAL === -->
+    <div id="newBookModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="newBookModalTitle" hidden>
+      <form id="newBookForm" class="modal-card">
+        <h2 id="newBookModalTitle" class="modal-title">Create New Book</h2>
+        <p class="modal-text">Give your new writing space a name and cover emblem so you can tell your books apart.</p>
+        <div class="modal-field">
+          <label for="newBookNameInput" class="modal-label">Book name</label>
+          <input
+            type="text"
+            id="newBookNameInput"
+            class="modal-input"
+            placeholder="e.g. “Morning Notes” or “Travel Log”"
+            maxlength="48"
+            autocomplete="off"
+          />
+        </div>
+        <div class="modal-field">
+          <span class="modal-label">Cover emblem</span>
+          <div id="newBookStickerGrid" class="sticker-picker-grid" role="group" aria-label="Choose cover emblem"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelNewBookBtn" class="modal-btn">Cancel</button>
+          <button type="submit" id="confirmNewBookBtn" class="modal-btn modal-btn-primary">Create Book</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- === RENAME BOOK MODAL === -->
+    <div id="renameBookModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="renameBookModalTitle" hidden>
+      <form id="renameBookForm" class="modal-card">
+        <h2 id="renameBookModalTitle" class="modal-title">Rename Book</h2>
+        <div class="modal-field">
+          <label for="renameBookInput" class="modal-label">Book name</label>
+          <input
+            type="text"
+            id="renameBookInput"
+            class="modal-input"
+            placeholder="Enter a book name…"
+            maxlength="48"
+            autocomplete="off"
+          />
+        </div>
+        <div class="modal-field">
+          <span class="modal-label">Cover emblem</span>
+          <div id="renameBookStickerGrid" class="sticker-picker-grid" role="group" aria-label="Choose cover emblem"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelRenameBookBtn" class="modal-btn">Cancel</button>
+          <button type="submit" id="confirmRenameBookBtn" class="modal-btn modal-btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- === BOOK COLLECTION MODAL === -->
+    <div id="collectionModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="collectionModalTitle" hidden>
+      <div class="modal-card modal-card-wide">
+        <div class="collection-header-row">
+          <h2 id="collectionModalTitle" class="modal-title">Book Collection</h2>
+          <button type="button" id="collectionNewBookBtn" class="collection-action-btn is-primary">+ New Book</button>
+        </div>
+        <p id="collectionCountMeta" class="modal-text">1 book saved on this device</p>
+        <ul id="collectionList" class="collection-list"></ul>
+        <div class="modal-actions">
+          <button type="button" id="closeCollectionBtn" class="modal-btn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- === DELETE BOOK CONFIRMATION MODAL === -->
+    <div id="deleteBookModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteBookModalTitle" hidden>
+      <div class="modal-card">
+        <h2 id="deleteBookModalTitle" class="modal-title">Delete this book?</h2>
+        <p id="deleteBookModalDesc" class="modal-text">
+          All pages and stickers inside this book will be permanently removed.
+        </p>
+        <div class="modal-actions">
+          <button type="button" id="cancelDeleteBookBtn" class="modal-btn">Cancel</button>
+          <button type="button" id="confirmDeleteBookBtn" class="modal-btn modal-btn-danger">Delete Book</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- === DELETE PAGE CONFIRMATION MODAL === -->
+    <div id="deleteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle" hidden>
+      <div class="modal-card">
+        <h2 id="deleteModalTitle" class="modal-title">Delete this page?</h2>
+        <p id="deleteModalDesc" class="modal-text">
+          This entry and its stickers can’t be recovered once deleted.
+        </p>
+        <div class="modal-actions">
+          <button type="button" id="cancelDeleteBtn" class="modal-btn">Cancel</button>
+          <button type="button" id="confirmDeleteBtn" class="modal-btn modal-btn-danger">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- === EXIT CONFIRMATION MODAL === -->
+    <div id="exitModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle" hidden>
+      <div class="modal-card">
+        <h2 id="exitModalTitle" class="modal-title">Exit Hearth?</h2>
+        <p id="exitModalDesc" class="modal-text">
+          All of your books, entries, and stickers are saved on this device.
+        </p>
+        <div class="modal-actions">
+          <button type="button" id="cancelExitBtn" class="modal-btn">Stay</button>
+          <button type="button" id="confirmExitBtn" class="modal-btn modal-btn-primary">Exit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- === PAGE INDEX MODAL === -->
+    <div id="indexModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="indexModalTitle" hidden>
+      <div class="modal-card">
+        <h2 id="indexModalTitle" class="modal-title">All Pages</h2>
+        <ul id="indexModalList" class="index-modal-list"></ul>
+        <div class="modal-actions">
+          <button type="button" id="closeIndexModalBtn" class="modal-btn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- === NON-INTRUSIVE TOAST MESSAGE === -->
+    <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+    <script>
+      (() => {
+        "use strict";
+
+        /* =========================================================
+           1. CONSTANTS, THEMES & HAND-DRAWN SVG STICKERS
+           ========================================================= */
+        const STORAGE_KEY = "hearth_diary_v2";
+        const LEGACY_STORAGE_KEY = "quiet_pages_diary_v1";
+        const COVER_STICKER_IDS = [
+          "bear",
+          "cat",
+          "puppy",
+          "daisy",
+          "cherry-blossom",
+          "star-happy",
+          "moon-stars",
+          "boba",
+        ];
+
+        const THEMES = [
+          { id: "blush", name: "Blush Pink", cover: "#dfb2c0", page: "#fffafa" },
+          { id: "sage", name: "Sage Green", cover: "#9cb69e", page: "#fbfdf9" },
+          { id: "lavender", name: "Lavender", cover: "#bdb0d6", page: "#fcfaff" },
+          { id: "cream", name: "Cream and Brown", cover: "#8b6b52", page: "#fbf6ec" },
+          { id: "sky", name: "Sky Blue", cover: "#97bbd6", page: "#fafcfe" },
+          { id: "midnight", name: "Midnight", cover: "#202838", page: "#191f2d" },
+        ];
+
+        const STICKER_DEFS = [
+          // --- Critters ---
+          {
+            id: "cat",
+            category: "critters",
+            label: "Happy cat sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18 32 L14 14 L32 23 Q40 21 48 23 L66 14 L62 32 C66 39 66 51 60 59 C54 66 26 66 20 59 C14 51 14 39 18 32 Z" fill="#fff4e6" stroke="#3c2b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M19 27 L17 18 L27 23 Z" fill="#f7b7c4"/>
+              <path d="M61 27 L63 18 L53 23 Z" fill="#f7b7c4"/>
+              <circle cx="30" cy="41" r="2.6" fill="#3c2b26"/>
+              <circle cx="50" cy="41" r="2.6" fill="#3c2b26"/>
+              <ellipse cx="24" cy="47" rx="4.5" ry="2.8" fill="#f5a3b5"/>
+              <ellipse cx="56" cy="47" rx="4.5" ry="2.8" fill="#f5a3b5"/>
+              <path d="M37 44 L43 44 L40 47 Z" fill="#e88a9d"/>
+              <path d="M35 50 Q37.5 53 40 49 Q42.5 53 45 50" fill="none" stroke="#3c2b26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 43 L21 44 M13 49 L21 48 M67 43 L59 44 M67 49 L59 48" stroke="#3c2b26" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>`,
+          },
+          {
+            id: "cat-wink",
+            category: "critters",
+            label: "Winking cat sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18 32 L14 14 L32 23 Q40 21 48 23 L66 14 L62 32 C66 39 66 51 60 59 C54 66 26 66 20 59 C14 51 14 39 18 32 Z" fill="#ffe9d6" stroke="#3c2b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M19 27 L17 18 L27 23 Z" fill="#f7b7c4"/>
+              <path d="M61 27 L63 18 L53 23 Z" fill="#f7b7c4"/>
+              <circle cx="30" cy="41" r="2.7" fill="#3c2b26"/>
+              <path d="M46 41 Q50 37 54 41" fill="none" stroke="#3c2b26" stroke-width="2.6" stroke-linecap="round"/>
+              <ellipse cx="24" cy="47" rx="4.5" ry="2.8" fill="#f5a3b5"/>
+              <ellipse cx="56" cy="47" rx="4.5" ry="2.8" fill="#f5a3b5"/>
+              <path d="M37 44 L43 44 L40 47 Z" fill="#e88a9d"/>
+              <path d="M34 50 Q40 57 46 50 Z" fill="#f598aa" stroke="#3c2b26" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M13 43 L21 44 M13 49 L21 48 M67 43 L59 44 M67 49 L59 48" stroke="#3c2b26" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>`,
+          },
+          {
+            id: "cat-sleepy",
+            category: "critters",
+            label: "Sleepy cat sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18 32 L14 14 L32 23 Q40 21 48 23 L66 14 L62 32 C66 39 66 51 60 59 C54 66 26 66 20 59 C14 51 14 39 18 32 Z" fill="#f7efe8" stroke="#3c2b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M19 27 L17 18 L27 23 Z" fill="#f7b7c4"/>
+              <path d="M61 27 L63 18 L53 23 Z" fill="#f7b7c4"/>
+              <path d="M26 41 Q30 44.5 34 41" fill="none" stroke="#3c2b26" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M46 41 Q50 44.5 54 41" fill="none" stroke="#3c2b26" stroke-width="2.5" stroke-linecap="round"/>
+              <ellipse cx="24" cy="47" rx="4.5" ry="2.8" fill="#f5a3b5"/>
+              <ellipse cx="56" cy="47" rx="4.5" ry="2.8" fill="#f5a3b5"/>
+              <circle cx="40" cy="51" r="2.3" fill="#f598aa" stroke="#3c2b26" stroke-width="2"/>
+              <path d="M58 18 L64 18 L58 24 L64 24" fill="none" stroke="#7d6b8a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 43 L21 44 M13 49 L21 48 M67 43 L59 44 M67 49 L59 48" stroke="#3c2b26" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>`,
+          },
+          {
+            id: "puppy",
+            category: "critters",
+            label: "Happy puppy sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M21 26 C11 26 9 43 13 49 C16 53 21 50 22 44" fill="#c9966b" stroke="#3c2b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M59 26 C69 26 71 43 67 49 C64 53 59 50 58 44" fill="#c9966b" stroke="#3c2b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="40" cy="42" rx="22" ry="20" fill="#f5d5b0" stroke="#3c2b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="31" cy="39" r="2.7" fill="#3c2b26"/>
+              <circle cx="49" cy="39" r="2.7" fill="#3c2b26"/>
+              <ellipse cx="25" cy="46" rx="4.5" ry="2.7" fill="#f49fae"/>
+              <ellipse cx="55" cy="46" rx="4.5" ry="2.7" fill="#f49fae"/>
+              <ellipse cx="40" cy="44" rx="4.2" ry="3" fill="#3c2b26"/>
+              <path d="M35 50 Q40 55 45 50" fill="none" stroke="#3c2b26" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`,
+          },
+          {
+            id: "puppy-excited",
+            category: "critters",
+            label: "Excited puppy sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M21 24 C10 21 8 38 12 45 C15 49 21 47 22 41" fill="#c9966b" stroke="#3c2b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M59 24 C70 21 72 38 68 45 C65 49 59 47 58 41" fill="#c9966b" stroke="#3c2b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="40" cy="42" rx="22" ry="20" fill="#fae2c4" stroke="#3c2b26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="31" cy="38" r="3.6" fill="#3c2b26"/>
+              <circle cx="30" cy="36.8" r="1.2" fill="#ffffff"/>
+              <circle cx="49" cy="38" r="3.6" fill="#3c2b26"/>
+              <circle cx="48" cy="36.8" r="1.2" fill="#ffffff"/>
+              <ellipse cx="25" cy="46" rx="4.5" ry="2.7" fill="#f49fae"/>
+              <ellipse cx="55" cy="46" rx="4.5" ry="2.7" fill="#f49fae"/>
+              <ellipse cx="40" cy="44" rx="4" ry="2.8" fill="#3c2b26"/>
+              <path d="M35 49 Q40 58 45 49 Z" fill="#f58fa3" stroke="#3c2b26" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>`,
+          },
+          {
+            id: "bear",
+            category: "critters",
+            label: "Cute bear sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="22" cy="24" r="9" fill="#d9ab84" stroke="#3c2b26" stroke-width="3"/>
+              <circle cx="22" cy="24" r="4.5" fill="#f2cbb0"/>
+              <circle cx="58" cy="24" r="9" fill="#d9ab84" stroke="#3c2b26" stroke-width="3"/>
+              <circle cx="58" cy="24" r="4.5" fill="#f2cbb0"/>
+              <ellipse cx="40" cy="43" rx="22" ry="20" fill="#d9ab84" stroke="#3c2b26" stroke-width="3"/>
+              <ellipse cx="40" cy="48" rx="9" ry="7" fill="#fff3e6"/>
+              <circle cx="30" cy="39" r="2.6" fill="#3c2b26"/>
+              <circle cx="50" cy="39" r="2.6" fill="#3c2b26"/>
+              <ellipse cx="23.5" cy="46" rx="4.4" ry="2.7" fill="#f49fae"/>
+              <ellipse cx="56.5" cy="46" rx="4.4" ry="2.7" fill="#f49fae"/>
+              <ellipse cx="40" cy="45" rx="3.5" ry="2.4" fill="#3c2b26"/>
+              <path d="M36.5 50 Q40 53 43.5 50" fill="none" stroke="#3c2b26" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>`,
+          },
+          {
+            id: "bear-shy",
+            category: "critters",
+            label: "Shy heart bear sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="22" cy="24" r="9" fill="#e5be9e" stroke="#3c2b26" stroke-width="3"/>
+              <circle cx="22" cy="24" r="4.5" fill="#f6d8c4"/>
+              <circle cx="58" cy="24" r="9" fill="#e5be9e" stroke="#3c2b26" stroke-width="3"/>
+              <circle cx="58" cy="24" r="4.5" fill="#f6d8c4"/>
+              <ellipse cx="40" cy="43" rx="22" ry="20" fill="#e5be9e" stroke="#3c2b26" stroke-width="3"/>
+              <ellipse cx="40" cy="48" rx="9" ry="7" fill="#fff5eb"/>
+              <path d="M27 40 Q30 36.5 33 40" fill="none" stroke="#3c2b26" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M47 40 Q50 36.5 53 40" fill="none" stroke="#3c2b26" stroke-width="2.5" stroke-linecap="round"/>
+              <ellipse cx="23.5" cy="46" rx="4.8" ry="3" fill="#f49fae"/>
+              <ellipse cx="56.5" cy="46" rx="4.8" ry="3" fill="#f49fae"/>
+              <ellipse cx="40" cy="45" rx="3.4" ry="2.3" fill="#3c2b26"/>
+              <path d="M36.5 50 Q40 53 43.5 50" fill="none" stroke="#3c2b26" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M62 29 C62 26.5 65 26.5 65 28.5 C65 26.5 68 26.5 68 29 C68 32 65 34 65 34 C65 34 62 32 62 29 Z" fill="#f2859b" stroke="#3c2b26" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>`,
+          },
+          {
+            id: "bear-sleepy",
+            category: "critters",
+            label: "Sleepy bear sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="22" cy="24" r="9" fill="#c99c75" stroke="#3c2b26" stroke-width="3"/>
+              <circle cx="22" cy="24" r="4.5" fill="#ebcab0"/>
+              <circle cx="58" cy="24" r="9" fill="#c99c75" stroke="#3c2b26" stroke-width="3"/>
+              <circle cx="58" cy="24" r="4.5" fill="#ebcab0"/>
+              <ellipse cx="40" cy="43" rx="22" ry="20" fill="#c99c75" stroke="#3c2b26" stroke-width="3"/>
+              <ellipse cx="40" cy="48" rx="9" ry="7" fill="#fff3e6"/>
+              <path d="M27 39.5 Q30 43 33 39.5" fill="none" stroke="#3c2b26" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M47 39.5 Q50 43 53 39.5" fill="none" stroke="#3c2b26" stroke-width="2.5" stroke-linecap="round"/>
+              <ellipse cx="23.5" cy="46" rx="4.4" ry="2.7" fill="#f49fae"/>
+              <ellipse cx="56.5" cy="46" rx="4.4" ry="2.7" fill="#f49fae"/>
+              <ellipse cx="40" cy="45" rx="3.4" ry="2.3" fill="#3c2b26"/>
+              <path d="M37 50.5 Q40 52.5 43 50.5" fill="none" stroke="#3c2b26" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>`,
+          },
+
+          // --- Flowers ---
+          {
+            id: "daisy",
+            category: "flowers",
+            label: "Daisy flower sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g fill="#fffdf8" stroke="#3c2b26" stroke-width="2.8" stroke-linejoin="round">
+                <ellipse cx="40" cy="18" rx="7" ry="11"/>
+                <ellipse cx="40" cy="62" rx="7" ry="11"/>
+                <ellipse cx="18" cy="40" rx="11" ry="7"/>
+                <ellipse cx="62" cy="40" rx="11" ry="7"/>
+                <ellipse cx="24.5" cy="24.5" rx="7" ry="11" transform="rotate(-45 24.5 24.5)"/>
+                <ellipse cx="55.5" cy="55.5" rx="7" ry="11" transform="rotate(-45 55.5 55.5)"/>
+                <ellipse cx="55.5" cy="24.5" rx="7" ry="11" transform="rotate(45 55.5 24.5)"/>
+                <ellipse cx="24.5" cy="55.5" rx="7" ry="11" transform="rotate(45 24.5 55.5)"/>
+              </g>
+              <circle cx="40" cy="40" r="13" fill="#ffd96b" stroke="#3c2b26" stroke-width="2.8"/>
+              <circle cx="36" cy="39" r="1.6" fill="#3c2b26"/>
+              <circle cx="44" cy="39" r="1.6" fill="#3c2b26"/>
+              <ellipse cx="33" cy="42.5" rx="2.4" ry="1.5" fill="#f496a8"/>
+              <ellipse cx="47" cy="42.5" rx="2.4" ry="1.5" fill="#f496a8"/>
+              <path d="M37.5 43 Q40 45.5 42.5 43" fill="none" stroke="#3c2b26" stroke-width="2" stroke-linecap="round"/>
+            </svg>`,
+          },
+          {
+            id: "tulip",
+            category: "flowers",
+            label: "Tulip flower sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M40 44 L40 68" stroke="#5f8f63" stroke-width="4" stroke-linecap="round"/>
+              <path d="M40 62 Q24 58 23 47 Q34 49 40 59 Z" fill="#8ec292" stroke="#3c2b26" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M40 64 Q56 60 57 49 Q46 51 40 61 Z" fill="#8ec292" stroke="#3c2b26" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M24 25 C22 41 30 47 40 47 C50 47 58 41 56 25 L48 31 L40 20 L32 31 Z" fill="#f7a3b4" stroke="#3c2b26" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="35" cy="37" r="1.6" fill="#3c2b26"/>
+              <circle cx="45" cy="37" r="1.6" fill="#3c2b26"/>
+              <ellipse cx="31.5" cy="40" rx="2.4" ry="1.4" fill="#e56b86"/>
+              <ellipse cx="48.5" cy="40" rx="2.4" ry="1.4" fill="#e56b86"/>
+            </svg>`,
+          },
+          {
+            id: "blossom",
+            category: "flowers",
+            label: "Lavender blossom sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M26 57 Q15 62 18 50 Q25 49 29 54 Z" fill="#94c498" stroke="#3c2b26" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M54 57 Q65 62 62 50 Q55 49 51 54 Z" fill="#94c498" stroke="#3c2b26" stroke-width="2.6" stroke-linejoin="round"/>
+              <g fill="#d5c6ee" stroke="#3c2b26" stroke-width="2.8" stroke-linejoin="round">
+                <circle cx="40" cy="21" r="10.5"/>
+                <circle cx="57" cy="34" r="10.5"/>
+                <circle cx="51" cy="54" r="10.5"/>
+                <circle cx="29" cy="54" r="10.5"/>
+                <circle cx="23" cy="34" r="10.5"/>
+              </g>
+              <circle cx="40" cy="40" r="11" fill="#ffe38c" stroke="#3c2b26" stroke-width="2.8"/>
+              <circle cx="36.5" cy="39" r="1.5" fill="#3c2b26"/>
+              <circle cx="43.5" cy="39" r="1.5" fill="#3c2b26"/>
+              <ellipse cx="33.5" cy="42" rx="2.2" ry="1.3" fill="#f49fae"/>
+              <ellipse cx="46.5" cy="42" rx="2.2" ry="1.3" fill="#f49fae"/>
+            </svg>`,
+          },
+          {
+            id: "sunflower",
+            category: "flowers",
+            label: "Winking sunflower sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g fill="#ffd266" stroke="#3c2b26" stroke-width="2.6" stroke-linejoin="round">
+                <ellipse cx="40" cy="17" rx="6.5" ry="10.5"/>
+                <ellipse cx="40" cy="63" rx="6.5" ry="10.5"/>
+                <ellipse cx="17" cy="40" rx="10.5" ry="6.5"/>
+                <ellipse cx="63" cy="40" rx="10.5" ry="6.5"/>
+                <ellipse cx="24" cy="24" rx="6.5" ry="10.5" transform="rotate(-45 24 24)"/>
+                <ellipse cx="56" cy="56" rx="6.5" ry="10.5" transform="rotate(-45 56 56)"/>
+                <ellipse cx="56" cy="24" rx="6.5" ry="10.5" transform="rotate(45 56 24)"/>
+                <ellipse cx="24" cy="56" rx="6.5" ry="10.5" transform="rotate(45 24 56)"/>
+              </g>
+              <circle cx="40" cy="40" r="14" fill="#d19a6e" stroke="#3c2b26" stroke-width="2.8"/>
+              <circle cx="35.5" cy="39" r="1.7" fill="#3c2b26"/>
+              <path d="M42.5 39 Q45 36.5 47.5 39" fill="none" stroke="#3c2b26" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="32.5" cy="42.5" rx="2.5" ry="1.5" fill="#f496a8"/>
+              <ellipse cx="47.5" cy="42.5" rx="2.5" ry="1.5" fill="#f496a8"/>
+              <path d="M37 43.5 Q40 46.5 43 43.5" fill="none" stroke="#3c2b26" stroke-width="2" stroke-linecap="round"/>
+            </svg>`,
+          },
+          {
+            id: "cherry-blossom",
+            category: "flowers",
+            label: "Cherry blossom sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g fill="#fbd0dc" stroke="#3c2b26" stroke-width="2.6" stroke-linejoin="round">
+                <path d="M40 36 C33 23 33 13 38 14 L40 17 L42 14 C47 13 47 23 40 36 Z"/>
+                <path d="M40 36 C33 23 33 13 38 14 L40 17 L42 14 C47 13 47 23 40 36 Z" transform="rotate(72 40 40)"/>
+                <path d="M40 36 C33 23 33 13 38 14 L40 17 L42 14 C47 13 47 23 40 36 Z" transform="rotate(144 40 40)"/>
+                <path d="M40 36 C33 23 33 13 38 14 L40 17 L42 14 C47 13 47 23 40 36 Z" transform="rotate(216 40 40)"/>
+                <path d="M40 36 C33 23 33 13 38 14 L40 17 L42 14 C47 13 47 23 40 36 Z" transform="rotate(288 40 40)"/>
+              </g>
+              <circle cx="40" cy="40" r="8" fill="#ffe18c" stroke="#3c2b26" stroke-width="2.4"/>
+              <circle cx="37.5" cy="39.5" r="1.2" fill="#3c2b26"/>
+              <circle cx="42.5" cy="39.5" r="1.2" fill="#3c2b26"/>
+              <path d="M38.2 42 Q40 43.8 41.8 42" fill="none" stroke="#3c2b26" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>`,
+          },
+          {
+            id: "rose",
+            category: "flowers",
+            label: "Sweet rose sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M40 43 L40 67" stroke="#5f8f63" stroke-width="4" stroke-linecap="round"/>
+              <path d="M40 59 Q25 56 24 47 Q34 48 40 56 Z" fill="#8ec292" stroke="#3c2b26" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M40 62 Q55 59 56 50 Q46 51 40 59 Z" fill="#8ec292" stroke="#3c2b26" stroke-width="2.6" stroke-linejoin="round"/>
+              <circle cx="40" cy="30" r="16" fill="#f28b9c" stroke="#3c2b26" stroke-width="2.8"/>
+              <path d="M34 29 C34 24 44 23 45 29 C46 34 38 37 33 33 C29 29 33 20 41 20" fill="none" stroke="#3c2b26" stroke-width="2.5" stroke-linecap="round"/>
+              <ellipse cx="32" cy="34" rx="2.6" ry="1.5" fill="#d95c72"/>
+              <ellipse cx="48" cy="34" rx="2.6" ry="1.5" fill="#d95c72"/>
+            </svg>`,
+          },
+          {
+            id: "clover",
+            category: "flowers",
+            label: "Four-leaf clover sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M40 48 Q42 62 49 67" fill="none" stroke="#5f8f63" stroke-width="3.6" stroke-linecap="round"/>
+              <g fill="#9ed19f" stroke="#3c2b26" stroke-width="2.6" stroke-linejoin="round">
+                <path d="M40 38 C31 28 24 18 33 15 C37 14 40 19 40 22 C40 19 43 14 47 15 C56 18 49 28 40 38 Z"/>
+                <path d="M40 38 C31 28 24 18 33 15 C37 14 40 19 40 22 C40 19 43 14 47 15 C56 18 49 28 40 38 Z" transform="rotate(90 40 38)"/>
+                <path d="M40 38 C31 28 24 18 33 15 C37 14 40 19 40 22 C40 19 43 14 47 15 C56 18 49 28 40 38 Z" transform="rotate(180 40 38)"/>
+                <path d="M40 38 C31 28 24 18 33 15 C37 14 40 19 40 22 C40 19 43 14 47 15 C56 18 49 28 40 38 Z" transform="rotate(270 40 38)"/>
+              </g>
+              <circle cx="37" cy="37" r="1.5" fill="#3c2b26"/>
+              <circle cx="43" cy="37" r="1.5" fill="#3c2b26"/>
+              <ellipse cx="34.5" cy="40" rx="2" ry="1.2" fill="#f496a8"/>
+              <ellipse cx="45.5" cy="40" rx="2" ry="1.2" fill="#f496a8"/>
+            </svg>`,
+          },
+          {
+            id: "sprout",
+            category: "flowers",
+            label: "Potted sprout sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M40 42 L40 28" stroke="#5f8f63" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M40 30 Q26 28 25 18 Q36 18 40 28 Z" fill="#9ed19f" stroke="#3c2b26" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M40 32 Q54 30 55 20 Q44 20 40 30 Z" fill="#9ed19f" stroke="#3c2b26" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M24 44 L56 44 L51 66 L29 66 Z" fill="#e8ab88" stroke="#3c2b26" stroke-width="2.8" stroke-linejoin="round"/>
+              <rect x="21" y="39" width="38" height="7" rx="3.5" fill="#f0bb9a" stroke="#3c2b26" stroke-width="2.8"/>
+              <circle cx="35" cy="54" r="1.8" fill="#3c2b26"/>
+              <circle cx="45" cy="54" r="1.8" fill="#3c2b26"/>
+              <ellipse cx="31.5" cy="57" rx="2.4" ry="1.4" fill="#f496a8"/>
+              <ellipse cx="48.5" cy="57" rx="2.4" ry="1.4" fill="#f496a8"/>
+              <path d="M37.5 57.5 Q40 60 42.5 57.5" fill="none" stroke="#3c2b26" stroke-width="2" stroke-linecap="round"/>
+            </svg>`,
+          },
+
+          // --- Stars ---
+          {
+            id: "star-happy",
+            category: "stars",
+            label: "Happy star sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M40 12 L48 29 L67 31 L53 44 L57 63 L40 53 L23 63 L27 44 L13 31 L32 29 Z" fill="#ffe17d" stroke="#3c2b26" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="34.5" cy="39" r="2.2" fill="#3c2b26"/>
+              <circle cx="45.5" cy="39" r="2.2" fill="#3c2b26"/>
+              <ellipse cx="30" cy="43.5" rx="3.2" ry="1.9" fill="#f496a8"/>
+              <ellipse cx="50" cy="43.5" rx="3.2" ry="1.9" fill="#f496a8"/>
+              <path d="M37 44 Q40 47.5 43 44" fill="none" stroke="#3c2b26" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>`,
+          },
+          {
+            id: "star-wink",
+            category: "stars",
+            label: "Winking sparkle star sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M40 13 L47.5 29.5 L65.5 31.5 L52 43.5 L56 61.5 L40 52 L24 61.5 L28 43.5 L14.5 31.5 L32.5 29.5 Z" fill="#fff0a6" stroke="#3c2b26" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="34.5" cy="39" r="2.2" fill="#3c2b26"/>
+              <path d="M43 39 Q46 36 49 39" fill="none" stroke="#3c2b26" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="30" cy="43.5" rx="3" ry="1.8" fill="#f496a8"/>
+              <ellipse cx="50" cy="43.5" rx="3" ry="1.8" fill="#f496a8"/>
+              <path d="M36.5 44 Q40 48.5 43.5 44 Z" fill="#f58fa3" stroke="#3c2b26" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M64 16 L66 20 L70 22 L66 24 L64 28 L62 24 L58 22 L62 20 Z" fill="#ffd266" stroke="#3c2b26" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>`,
+          },
+          {
+            id: "shooting-star",
+            category: "stars",
+            label: "Shooting star sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 52 Q24 44 38 40" fill="none" stroke="#f7b2c4" stroke-width="5" stroke-linecap="round"/>
+              <path d="M16 61 Q28 53 41 47" fill="none" stroke="#b9d6f2" stroke-width="5" stroke-linecap="round"/>
+              <path d="M49 16 L54.5 28 L67.5 29.5 L58 38.5 L60.5 51.5 L49 45 L37.5 51.5 L40 38.5 L30.5 29.5 L43.5 28 Z" fill="#ffe17d" stroke="#3c2b26" stroke-width="2.8" stroke-linejoin="round"/>
+              <circle cx="45" cy="35" r="1.8" fill="#3c2b26"/>
+              <circle cx="53" cy="35" r="1.8" fill="#3c2b26"/>
+              <ellipse cx="42" cy="38.5" rx="2.4" ry="1.4" fill="#f496a8"/>
+              <ellipse cx="56" cy="38.5" rx="2.4" ry="1.4" fill="#f496a8"/>
+            </svg>`,
+          },
+          {
+            id: "moon-stars",
+            category: "stars",
+            label: "Sleepy crescent moon and stars sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M45 14 C27 16 16 31 19 48 C22 63 38 70 54 64 C41 62 34 51 35 39 C36 27 42 19 52 15 C50 14.3 47.5 13.8 45 14 Z" fill="#ffe799" stroke="#3c2b26" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M25 40 Q28 43 31 40" fill="none" stroke="#3c2b26" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="26" cy="45" rx="2.8" ry="1.6" fill="#f496a8"/>
+              <path d="M56 26 L58.5 31 L64 31.5 L60 35 L61 40.5 L56 37.5 L51 40.5 L52 35 L48 31.5 L53.5 31 Z" fill="#fff3b0" stroke="#3c2b26" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="63" cy="49" r="2.2" fill="#fff3b0" stroke="#3c2b26" stroke-width="1.8"/>
+            </svg>`,
+          },
+
+          // --- Food ---
+          {
+            id: "strawberry",
+            category: "food",
+            label: "Cute strawberry sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M22 33 C20 24 59 24 58 33 C59 51 47 65 40 66 C33 65 21 51 22 33 Z" fill="#f57c8e" stroke="#3c2b26" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M26 27 Q33 17 40 24 Q47 17 54 27 Q47 32 40 29 Q33 32 26 27 Z" fill="#8ec292" stroke="#3c2b26" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M40 16 L40 23" stroke="#3c2b26" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="34" cy="42" r="2.2" fill="#3c2b26"/>
+              <circle cx="46" cy="42" r="2.2" fill="#3c2b26"/>
+              <ellipse cx="29.5" cy="46.5" rx="3" ry="1.8" fill="#ffb8c4"/>
+              <ellipse cx="50.5" cy="46.5" rx="3" ry="1.8" fill="#ffb8c4"/>
+              <path d="M37 47 Q40 50 43 47" fill="none" stroke="#3c2b26" stroke-width="2.1" stroke-linecap="round"/>
+              <circle cx="30" cy="35" r="1.2" fill="#ffe799"/>
+              <circle cx="50" cy="35" r="1.2" fill="#ffe799"/>
+              <circle cx="40" cy="57" r="1.2" fill="#ffe799"/>
+            </svg>`,
+          },
+          {
+            id: "cupcake",
+            category: "food",
+            label: "Sweet cupcake sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M23 44 L57 44 L52 65 L28 65 Z" fill="#f5d5b0" stroke="#3c2b26" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M33 45 L34 64 M40 45 L40 64 M47 45 L46 64" stroke="#d4a679" stroke-width="2"/>
+              <path d="M20 44 C17 34 26 27 32 27 C31 20 49 20 48 27 C54 27 63 34 60 44 Z" fill="#f9bfd0" stroke="#3c2b26" stroke-width="2.8" stroke-linejoin="round"/>
+              <circle cx="40" cy="18" r="5" fill="#e85d75" stroke="#3c2b26" stroke-width="2.4"/>
+              <circle cx="35" cy="54" r="1.8" fill="#3c2b26"/>
+              <circle cx="45" cy="54" r="1.8" fill="#3c2b26"/>
+              <ellipse cx="31.5" cy="57" rx="2.5" ry="1.4" fill="#f496a8"/>
+              <ellipse cx="48.5" cy="57" rx="2.5" ry="1.4" fill="#f496a8"/>
+              <path d="M37.5 57.5 Q40 60 42.5 57.5" fill="none" stroke="#3c2b26" stroke-width="2" stroke-linecap="round"/>
+            </svg>`,
+          },
+          {
+            id: "boba",
+            category: "food",
+            label: "Iced boba tea sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M44 12 L41 26" stroke="#f2859b" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M24 27 L56 27 L51 66 L29 66 Z" fill="#f5dec0" stroke="#3c2b26" stroke-width="2.8" stroke-linejoin="round"/>
+              <rect x="21" y="23" width="38" height="6" rx="3" fill="#fff8f0" stroke="#3c2b26" stroke-width="2.6"/>
+              <circle cx="33" cy="59" r="3" fill="#4a3530"/>
+              <circle cx="40" cy="61" r="3" fill="#4a3530"/>
+              <circle cx="47" cy="59" r="3" fill="#4a3530"/>
+              <circle cx="36.5" cy="53" r="2.8" fill="#4a3530"/>
+              <circle cx="44" cy="53" r="2.8" fill="#4a3530"/>
+              <circle cx="35" cy="40" r="2" fill="#3c2b26"/>
+              <circle cx="45" cy="40" r="2" fill="#3c2b26"/>
+              <ellipse cx="31" cy="43.5" rx="2.6" ry="1.5" fill="#f496a8"/>
+              <ellipse cx="49" cy="43.5" rx="2.6" ry="1.5" fill="#f496a8"/>
+              <path d="M37.5 43.5 Q40 46 42.5 43.5" fill="none" stroke="#3c2b26" stroke-width="2" stroke-linecap="round"/>
+            </svg>`,
+          },
+          {
+            id: "donut",
+            category: "food",
+            label: "Glazed donut sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="40" cy="40" r="23" fill="#edc08e" stroke="#3c2b26" stroke-width="3"/>
+              <path d="M18 37 C20 22 33 17 40 17 C50 17 62 24 62 38 C59 42 54 39 51 42 C48 45 43 41 40 43 C36 45 33 41 29 43 C24 45 20 41 18 37 Z" fill="#f9bfd0" stroke="#3c2b26" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="40" cy="40" r="7.5" fill="#fffaf3" stroke="#3c2b26" stroke-width="2.6"/>
+              <path d="M27 28 L31 25 M49 25 L53 28 M39 22 L42 23 M54 34 L57 32" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="31" cy="52" r="1.8" fill="#3c2b26"/>
+              <circle cx="49" cy="52" r="1.8" fill="#3c2b26"/>
+              <path d="M37.5 54 Q40 56.5 42.5 54" fill="none" stroke="#3c2b26" stroke-width="2" stroke-linecap="round"/>
+            </svg>`,
+          },
+          {
+            id: "croissant",
+            category: "food",
+            label: "Golden croissant sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M16 46 C14 34 25 23 40 23 C55 23 66 34 64 46 C62 53 54 53 50 48 C46 52 34 52 30 48 C26 53 18 53 16 46 Z" fill="#f2bd79" stroke="#3c2b26" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M31 26 L29 46 M49 26 L51 46" stroke="#c98b49" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="35.5" cy="36" r="1.9" fill="#3c2b26"/>
+              <circle cx="44.5" cy="36" r="1.9" fill="#3c2b26"/>
+              <ellipse cx="32" cy="40" rx="2.5" ry="1.4" fill="#f496a8"/>
+              <ellipse cx="48" cy="40" rx="2.5" ry="1.4" fill="#f496a8"/>
+              <path d="M38 40 Q40 42.2 42 40" fill="none" stroke="#3c2b26" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>`,
+          },
+          {
+            id: "onigiri",
+            category: "food",
+            label: "Cute rice ball sticker",
+            svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M40 16 C49 16 63 41 63 52 C63 60 54 63 40 63 C26 63 17 60 17 52 C17 41 31 16 40 16 Z" fill="#fffdf8" stroke="#3c2b26" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="30" y="48" width="20" height="15" rx="3" fill="#40454f" stroke="#3c2b26" stroke-width="2.4"/>
+              <circle cx="33" cy="38" r="2.2" fill="#3c2b26"/>
+              <circle cx="47" cy="38" r="2.2" fill="#3c2b26"/>
+              <ellipse cx="28" cy="42.5" rx="3.2" ry="1.8" fill="#f496a8"/>
+              <ellipse cx="52" cy="42.5" rx="3.2" ry="1.8" fill="#f496a8"/>
+              <path d="M37.5 42.5 Q40 45 42.5 42.5" fill="none" stroke="#3c2b26" stroke-width="2" stroke-linecap="round"/>
+            </svg>`,
+          },
+        ];
+
+        /* =========================================================
+           2. APPLICATION STATE & STORAGE (SAFE TRY/CATCH)
+           ========================================================= */
+        function createId() {
+          return "id_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        }
+
+        function createBlankPage() {
+          // Date and time are strictly left empty for manual user input.
+          return {
+            id: createId(),
+            date: "",
+            time: "",
+            title: "",
+            body: "",
+            stickers: [],
+          };
+        }
+
+        function normalizeAngle(deg) {
+          const val = Number(deg) || 0;
+          return ((Math.round(val) % 360) + 360) % 360;
+        }
+
+        function sanitizeSticker(raw) {
+          if (!raw || typeof raw !== "object") return null;
+          const validType = STICKER_DEFS.some((s) => s.id === raw.type) ? raw.type : "bear";
+          return {
+            id: typeof raw.id === "string" && raw.id ? raw.id : createId(),
+            type: validType,
+            x: typeof raw.x === "number" ? Math.max(8, Math.min(92, raw.x)) : 50,
+            y: typeof raw.y === "number" ? Math.max(10, Math.min(90, raw.y)) : 50,
+            size: typeof raw.size === "number" ? Math.max(44, Math.min(160, raw.size)) : 84,
+            rotation: typeof raw.rotation === "number" ? normalizeAngle(raw.rotation) : 0,
+          };
+        }
+
+        function sanitizePage(raw) {
+          if (!raw || typeof raw !== "object") return createBlankPage();
+          return {
+            id: typeof raw.id === "string" && raw.id ? raw.id : createId(),
+            date: typeof raw.date === "string" ? raw.date : "",
+            time: typeof raw.time === "string" ? raw.time : "",
+            title: typeof raw.title === "string" ? raw.title : "",
+            body: typeof raw.body === "string" ? raw.body : "",
+            stickers: Array.isArray(raw.stickers) ? raw.stickers.map(sanitizeSticker).filter(Boolean) : [],
+          };
+        }
+
+        function createBlankBook(name = "My First Book", coverSticker = "bear") {
+          const cleanName = typeof name === "string" && name.trim() ? name.trim().slice(0, 48) : "Untitled Book";
+          const validSticker = STICKER_DEFS.some((s) => s.id === coverSticker) ? coverSticker : "bear";
+          return {
+            id: createId(),
+            name: cleanName,
+            coverSticker: validSticker,
+            currentIndex: 0,
+            pages: [createBlankPage()],
+          };
+        }
+
+        function sanitizeBook(raw, fallbackIndex = 0) {
+          if (!raw || typeof raw !== "object") {
+            return createBlankBook(`Book ${fallbackIndex + 1}`, "bear");
+          }
+          const pages =
+            Array.isArray(raw.pages) && raw.pages.length > 0
+              ? raw.pages.map(sanitizePage)
+              : [createBlankPage()];
+          const currentIndex =
+            typeof raw.currentIndex === "number"
+              ? Math.max(0, Math.min(pages.length - 1, raw.currentIndex))
+              : 0;
+          const name =
+            typeof raw.name === "string" && raw.name.trim()
+              ? raw.name.trim().slice(0, 48)
+              : fallbackIndex === 0
+                ? "My First Book"
+                : `Book ${fallbackIndex + 1}`;
+          const coverSticker = STICKER_DEFS.some((s) => s.id === raw.coverSticker)
+            ? raw.coverSticker
+            : COVER_STICKER_IDS[fallbackIndex % COVER_STICKER_IDS.length];
+          return {
+            id: typeof raw.id === "string" && raw.id ? raw.id : createId(),
+            name,
+            coverSticker,
+            currentIndex,
+            pages,
+          };
+        }
+
+        function loadState() {
+          const defaultBook = createBlankBook("My First Book", "bear");
+          const fallback = {
+            theme: "cream",
+            activeBookId: defaultBook.id,
+            books: [defaultBook],
+          };
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              const theme = THEMES.some((t) => t.id === parsed.theme) ? parsed.theme : "cream";
+              const books =
+                Array.isArray(parsed.books) && parsed.books.length > 0
+                  ? parsed.books.map((b, i) => sanitizeBook(b, i))
+                  : [defaultBook];
+              const activeBookId = books.some((b) => b.id === parsed.activeBookId)
+                ? parsed.activeBookId
+                : books[0].id;
+              return { theme, activeBookId, books };
+            }
+
+            // Migrate legacy single-book storage seamlessly
+            const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+            if (legacyRaw) {
+              const parsed = JSON.parse(legacyRaw);
+              const theme = THEMES.some((t) => t.id === parsed.theme) ? parsed.theme : "cream";
+              const migratedBook = sanitizeBook(
+                {
+                  name: "My First Book",
+                  coverSticker: "bear",
+                  currentIndex: parsed.currentIndex,
+                  pages: parsed.pages,
+                },
+                0
+              );
+              return {
+                theme,
+                activeBookId: migratedBook.id,
+                books: [migratedBook],
+              };
+            }
+
+            return fallback;
+          } catch {
+            return fallback;
+          }
+        }
+
+        let state = loadState();
+        let isOpen = false;
+        let isFlipping = false;
+        let selectedStickerId = null;
+        let activeStickerCategory = "all";
+        let saveTimer = null;
+        let statusHideTimer = null;
+        let toastTimer = null;
+        let newBookStickerChoice = "bear";
+        let renameTargetBookId = null;
+        let renameBookStickerChoice = "bear";
+        let deleteTargetBookId = null;
+
+        function getActiveBook() {
+          let book = state.books.find((b) => b.id === state.activeBookId);
+          if (!book) {
+            book = state.books[0];
+            if (!book) {
+              book = createBlankBook("My First Book", "bear");
+              state.books = [book];
+            }
+            state.activeBookId = book.id;
+          }
+          return book;
+        }
+
+        function getBookById(bookId) {
+          return state.books.find((b) => b.id === bookId) || null;
+        }
+
+        /* =========================================================
+           3. DOM REFERENCES
+           ========================================================= */
+        const dom = {
+          root: document.documentElement,
+          activeBookBadge: document.getElementById("activeBookBadge"),
+          saveStatus: document.getElementById("saveStatus"),
+          saveNowBtn: document.getElementById("saveNowBtn"),
+          toggleStickersBtn: document.getElementById("toggleStickersBtn"),
+          newBookBtn: document.getElementById("newBookBtn"),
+          collectionBtn: document.getElementById("collectionBtn"),
+          paletteBtn: document.getElementById("paletteBtn"),
+          themeMenu: document.getElementById("themeMenu"),
+          exportBtn: document.getElementById("exportBtn"),
+          importBtn: document.getElementById("importBtn"),
+          importFileInput: document.getElementById("importFileInput"),
+          deletePageBtn: document.getElementById("deletePageBtn"),
+          closeBookBtn: document.getElementById("closeBookBtn"),
+          exitAppBtn: document.getElementById("exitAppBtn"),
+          topBar: document.querySelector(".top-bar"),
+          stickerDrawer: document.getElementById("stickerDrawer"),
+          stickerCategories: document.getElementById("stickerCategories"),
+          stickerTrayList: document.getElementById("stickerTrayList"),
+          stickerInspector: document.getElementById("stickerInspector"),
+          stickerSizeInput: document.getElementById("stickerSizeInput"),
+          stickerRotateInput: document.getElementById("stickerRotateInput"),
+          stickerRotateValue: document.getElementById("stickerRotateValue"),
+          removeStickerBtn: document.getElementById("removeStickerBtn"),
+          closedCoverView: document.getElementById("closedCoverView"),
+          bookCover: document.getElementById("bookCover"),
+          coverStickerBadge: document.getElementById("coverStickerBadge"),
+          coverBookTitle: document.getElementById("coverBookTitle"),
+          coverBookMeta: document.getElementById("coverBookMeta"),
+          coverRenameBtn: document.getElementById("coverRenameBtn"),
+          openBookBtn: document.getElementById("openBookBtn"),
+          openBookShell: document.getElementById("openBookShell"),
+          exitScreen: document.getElementById("exitScreen"),
+          exitEmblem: document.getElementById("exitEmblem"),
+          reopenAppBtn: document.getElementById("reopenAppBtn"),
+          leftPage: document.getElementById("leftPage"),
+          activePage: document.getElementById("activePage"),
+          pageDateInput: document.getElementById("pageDateInput"),
+          pageTimeInput: document.getElementById("pageTimeInput"),
+          pageTitleInput: document.getElementById("pageTitleInput"),
+          pageBodyInput: document.getElementById("pageBodyInput"),
+          activePageNumber: document.getElementById("activePageNumber"),
+          activeStickerLayer: document.getElementById("activeStickerLayer"),
+          flipOverlay: document.getElementById("flipOverlay"),
+          flipFrontContent: document.getElementById("flipFrontContent"),
+          prevPageBtn: document.getElementById("prevPageBtn"),
+          pageCounterBtn: document.getElementById("pageCounterBtn"),
+          nextPageBtn: document.getElementById("nextPageBtn"),
+          newBookModal: document.getElementById("newBookModal"),
+          newBookForm: document.getElementById("newBookForm"),
+          newBookNameInput: document.getElementById("newBookNameInput"),
+          newBookStickerGrid: document.getElementById("newBookStickerGrid"),
+          cancelNewBookBtn: document.getElementById("cancelNewBookBtn"),
+          renameBookModal: document.getElementById("renameBookModal"),
+          renameBookForm: document.getElementById("renameBookForm"),
+          renameBookInput: document.getElementById("renameBookInput"),
+          renameBookStickerGrid: document.getElementById("renameBookStickerGrid"),
+          cancelRenameBookBtn: document.getElementById("cancelRenameBookBtn"),
+          collectionModal: document.getElementById("collectionModal"),
+          collectionNewBookBtn: document.getElementById("collectionNewBookBtn"),
+          collectionCountMeta: document.getElementById("collectionCountMeta"),
+          collectionList: document.getElementById("collectionList"),
+          closeCollectionBtn: document.getElementById("closeCollectionBtn"),
+          deleteBookModal: document.getElementById("deleteBookModal"),
+          deleteBookModalTitle: document.getElementById("deleteBookModalTitle"),
+          cancelDeleteBookBtn: document.getElementById("cancelDeleteBookBtn"),
+          confirmDeleteBookBtn: document.getElementById("confirmDeleteBookBtn"),
+          deleteModal: document.getElementById("deleteModal"),
+          cancelDeleteBtn: document.getElementById("cancelDeleteBtn"),
+          confirmDeleteBtn: document.getElementById("confirmDeleteBtn"),
+          exitModal: document.getElementById("exitModal"),
+          cancelExitBtn: document.getElementById("cancelExitBtn"),
+          confirmExitBtn: document.getElementById("confirmExitBtn"),
+          indexModal: document.getElementById("indexModal"),
+          indexModalList: document.getElementById("indexModalList"),
+          closeIndexModalBtn: document.getElementById("closeIndexModalBtn"),
+          toastBanner: document.getElementById("toastBanner"),
+        };
+
+        /* =========================================================
+           4. PERSISTENCE, AUTOSAVE & TOAST HELPERS
+           ========================================================= */
+        function persistImmediate() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch {
+            // Gracefully ignore storage quota or privacy-mode failures
+          }
+        }
+
+        function showSavedIndicator() {
+          dom.saveStatus.textContent = "Saved";
+          dom.saveStatus.classList.add("is-visible");
+          clearTimeout(statusHideTimer);
+          statusHideTimer = setTimeout(() => {
+            dom.saveStatus.classList.remove("is-visible");
+          }, 1800);
+        }
+
+        function scheduleAutosave() {
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(() => {
+            persistImmediate();
+            showSavedIndicator();
+          }, 500);
+        }
+
+        function showToast(message) {
+          dom.toastBanner.textContent = message;
+          dom.toastBanner.classList.add("is-visible");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            dom.toastBanner.classList.remove("is-visible");
+          }, 2800);
+        }
+
+        function prefersReducedMotion() {
+          return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        }
+
+        function escapeHtml(text) {
+          const div = document.createElement("div");
+          div.textContent = text;
+          return div.innerHTML;
+        }
+
+        /* =========================================================
+           5. THEMES & PALETTE MENU
+           ========================================================= */
+        function applyTheme(themeId, shouldSave = true) {
+          const valid = THEMES.some((t) => t.id === themeId) ? themeId : "cream";
+          state.theme = valid;
+          dom.root.setAttribute("data-theme", valid);
+
+          // Update theme menu checked state
+          const items = dom.themeMenu.querySelectorAll(".theme-option");
+          items.forEach((btn) => {
+            btn.setAttribute("aria-checked", btn.dataset.themeId === valid ? "true" : "false");
+          });
+
+          if (shouldSave) {
+            persistImmediate();
+          }
+        }
+
+        function buildThemeMenu() {
+          const heading = dom.themeMenu.querySelector(".theme-menu-heading");
+          dom.themeMenu.innerHTML = "";
+          if (heading) dom.themeMenu.appendChild(heading);
+
+          THEMES.forEach((theme) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "theme-option";
+            btn.setAttribute("role", "menuitemradio");
+            btn.dataset.themeId = theme.id;
+            btn.setAttribute("aria-checked", theme.id === state.theme ? "true" : "false");
+
+            const swatch = document.createElement("span");
+            swatch.className = "theme-swatch";
+            swatch.style.backgroundColor = theme.cover;
+            const split = document.createElement("span");
+            split.className = "theme-swatch-split";
+            split.style.backgroundColor = theme.page;
+            swatch.appendChild(split);
+
+            const label = document.createElement("span");
+            label.textContent = theme.name;
+
+            const check = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            check.setAttribute("viewBox", "0 0 24 24");
+            check.setAttribute("fill", "none");
+            check.setAttribute("stroke", "currentColor");
+            check.setAttribute("stroke-width", "2.5");
+            check.setAttribute("stroke-linecap", "round");
+            check.setAttribute("stroke-linejoin", "round");
+            check.setAttribute("class", "theme-check");
+            check.setAttribute("aria-hidden", "true");
+            check.innerHTML = '<polyline points="20 6 9 17 4 12" />';
+
+            btn.appendChild(swatch);
+            btn.appendChild(label);
+            btn.appendChild(check);
+
+            btn.addEventListener("click", () => {
+              applyTheme(theme.id, true);
+              closeThemeMenu();
+            });
+
+            dom.themeMenu.appendChild(btn);
+          });
+        }
+
+        function toggleThemeMenu() {
+          const open = dom.themeMenu.hasAttribute("hidden");
+          if (open) {
+            dom.themeMenu.removeAttribute("hidden");
+            dom.paletteBtn.setAttribute("aria-expanded", "true");
+          } else {
+            closeThemeMenu();
+          }
+        }
+
+        function closeThemeMenu() {
+          dom.themeMenu.setAttribute("hidden", "");
+          dom.paletteBtn.setAttribute("aria-expanded", "false");
+        }
+
+        /* =========================================================
+           6. BOOK OPENING, CLOSING & ACTIVE BOOK HEADER
+           ========================================================= */
+        function renderBrandBookName() {
+          const book = getActiveBook();
+          dom.activeBookBadge.textContent = "· " + book.name;
+          dom.activeBookBadge.title = book.name;
+        }
+
+        function renderCoverDetails() {
+          const book = getActiveBook();
+          const emblem = STICKER_DEFS.find((s) => s.id === book.coverSticker) || STICKER_DEFS[0];
+          dom.coverStickerBadge.innerHTML = emblem.svg;
+          dom.coverBookTitle.textContent = book.name;
+          const count = book.pages.length;
+          dom.coverBookMeta.textContent = `${count} ${count === 1 ? "page" : "pages"} · Saved safely on this device.`;
+          renderBrandBookName();
+        }
+
+        function openDiaryBook() {
+          if (isOpen) return;
+          isOpen = true;
+          dom.bookCover.classList.add("is-opening");
+
+          const duration = prefersReducedMotion() ? 220 : 1200;
+          setTimeout(() => {
+            dom.closedCoverView.setAttribute("hidden", "");
+            dom.bookCover.classList.remove("is-opening");
+
+            dom.openBookShell.removeAttribute("hidden");
+            dom.saveNowBtn.removeAttribute("hidden");
+            dom.toggleStickersBtn.removeAttribute("hidden");
+            dom.deletePageBtn.removeAttribute("hidden");
+            dom.closeBookBtn.removeAttribute("hidden");
+
+            requestAnimationFrame(() => {
+              dom.openBookShell.classList.add("is-visible");
+            });
+
+            renderCurrentPages();
+            dom.pageTitleInput.focus();
+          }, duration);
+        }
+
+        function closeDiaryBook() {
+          if (!isOpen) return;
+          isOpen = false;
+          selectedStickerId = null;
+          dom.stickerDrawer.setAttribute("hidden", "");
+          dom.toggleStickersBtn.setAttribute("aria-expanded", "false");
+          dom.toggleStickersBtn.classList.remove("is-active");
+          dom.openBookShell.classList.remove("is-visible");
+          dom.openBookShell.setAttribute("hidden", "");
+          dom.saveNowBtn.setAttribute("hidden", "");
+          dom.toggleStickersBtn.setAttribute("hidden", "");
+          dom.deletePageBtn.setAttribute("hidden", "");
+          dom.closeBookBtn.setAttribute("hidden", "");
+          renderCoverDetails();
+          dom.closedCoverView.removeAttribute("hidden");
+          dom.openBookBtn.focus();
+        }
+
+        /* =========================================================
+           7. RENDERING PAGES (DESKTOP SPREAD + MOBILE SINGLE)
+           ========================================================= */
+        function getCurrentPage() {
+          const book = getActiveBook();
+          return book.pages[book.currentIndex];
+        }
+
+        function applyStickerTransform(el, sticker) {
+          const rot = normalizeAngle(sticker.rotation);
+          el.style.transform = `translate(-50%, -50%) rotate(${rot}deg)`;
+        }
+
+        function renderStickersInto(container, stickers, interactive) {
+          container.innerHTML = "";
+          stickers.forEach((sticker) => {
+            const def = STICKER_DEFS.find((d) => d.id === sticker.type);
+            if (!def) return;
+
+            const el = document.createElement("div");
+            el.className = "placed-sticker";
+            if (interactive && sticker.id === selectedStickerId) {
+              el.classList.add("is-selected");
+            }
+            el.dataset.stickerId = sticker.id;
+            el.style.left = sticker.x + "%";
+            el.style.top = sticker.y + "%";
+            el.style.width = sticker.size + "px";
+            el.style.height = sticker.size + "px";
+            applyStickerTransform(el, sticker);
+            el.innerHTML = def.svg;
+
+            if (interactive) {
+              const handle = document.createElement("span");
+              handle.className = "sticker-rotate-handle";
+              handle.setAttribute("role", "button");
+              handle.setAttribute("aria-label", "Rotate sticker 360 degrees");
+              handle.setAttribute("title", "Drag to rotate 360°");
+              handle.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>`;
+              el.appendChild(handle);
+
+              el.setAttribute("tabindex", "0");
+              el.setAttribute("role", "button");
+              el.setAttribute(
+                "aria-label",
+                def.label + " (drag to move, drag top handle or use Rotate slider for 360 degrees)"
+              );
+              attachStickerInteractions(el, handle, sticker.id);
+            }
+
+            container.appendChild(el);
+          });
+        }
+
+        function updateStickerInspector() {
+          const page = getCurrentPage();
+          const activeSticker = page.stickers.find((s) => s.id === selectedStickerId);
+          if (activeSticker) {
+            const angle = normalizeAngle(activeSticker.rotation);
+            dom.stickerInspector.removeAttribute("hidden");
+            dom.stickerSizeInput.value = String(Math.round(activeSticker.size));
+            dom.stickerRotateInput.value = String(angle);
+            dom.stickerRotateValue.textContent = angle + "°";
+            // Open sticker drawer automatically if user taps a placed sticker
+            if (dom.stickerDrawer.hasAttribute("hidden")) {
+              dom.stickerDrawer.removeAttribute("hidden");
+              dom.toggleStickersBtn.setAttribute("aria-expanded", "true");
+              dom.toggleStickersBtn.classList.add("is-active");
+            }
+          } else {
+            dom.stickerInspector.setAttribute("hidden", "");
+          }
+        }
+
+        function renderLeftSpreadPage() {
+          const book = getActiveBook();
+          const idx = book.currentIndex;
+          dom.leftPage.classList.remove("is-clickable-prev");
+          dom.leftPage.onclick = null;
+
+          if (idx === 0) {
+            // Inside Front Cover / Table of Contents
+            const listItems = book.pages
+              .map((pg, i) => {
+                const titleText = pg.title.trim() || "Untitled page";
+                const dateText = pg.date.trim() || "Page " + (i + 1);
+                const currentAttr = i === idx ? 'aria-current="page"' : "";
+                return `<li>
+                  <button type="button" class="flyleaf-index-btn" data-jump-index="${i}" ${currentAttr}>
+                    <span class="flyleaf-index-title">${escapeHtml(titleText)}</span>
+                    <span class="flyleaf-index-meta">${escapeHtml(dateText)}</span>
+                  </button>
+                </li>`;
+              })
+              .join("");
+
+            dom.leftPage.innerHTML = `
+              <div class="flyleaf">
+                <div class="flyleaf-plate">
+                  <h2 class="flyleaf-title">${escapeHtml(book.name)}</h2>
+                  <p class="flyleaf-sub">Hearth · Saved on this device</p>
+                  <button type="button" id="flyleafRenameBtn" class="flyleaf-rename-btn">Rename book</button>
+                </div>
+                <div class="flyleaf-index-heading">Entries (${book.pages.length})</div>
+                <ul class="flyleaf-index-list">${listItems}</ul>
+              </div>
+            `;
+
+            const flyleafRenameBtn = document.getElementById("flyleafRenameBtn");
+            if (flyleafRenameBtn) {
+              flyleafRenameBtn.addEventListener("click", () => {
+                openRenameBookModal(book.id, flyleafRenameBtn);
+              });
+            }
+
+            dom.leftPage.querySelectorAll("[data-jump-index]").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                const target = Number(btn.dataset.jumpIndex);
+                if (!Number.isNaN(target) && target !== book.currentIndex) {
+                  jumpToPage(target);
+                }
+              });
+            });
+          } else {
+            // Previous page shown on left side of open book
+            const prevPage = book.pages[idx - 1];
+            const datePart = escapeHtml(prevPage.date.trim() || "—");
+            const timePart = escapeHtml(prevPage.time.trim() || "");
+            const titlePart = escapeHtml(prevPage.title.trim() || "Untitled page");
+            const bodyPart = escapeHtml(prevPage.body || "");
+
+            dom.leftPage.classList.add("is-clickable-prev");
+            dom.leftPage.innerHTML = `
+              <div class="preview-header-row">
+                <span>${datePart}</span>
+                <span>${timePart}</span>
+              </div>
+              <h2 class="preview-title">${titlePart}</h2>
+              <div class="preview-body">${bodyPart}</div>
+              <div class="sticker-layer is-preview"></div>
+              <div class="page-footer page-footer-left">
+                <span class="page-footer-number">Page ${idx}</span>
+                <span class="left-page-hint">Click to return</span>
+              </div>
+            `;
+            const leftStickers = dom.leftPage.querySelector(".sticker-layer");
+            renderStickersInto(leftStickers, prevPage.stickers, false);
+
+            dom.leftPage.onclick = () => {
+              goToPreviousPage();
+            };
+          }
+        }
+
+        function renderCurrentPages() {
+          const book = getActiveBook();
+          const page = getCurrentPage();
+          dom.pageDateInput.value = page.date;
+          dom.pageTimeInput.value = page.time;
+          dom.pageTitleInput.value = page.title;
+          dom.pageBodyInput.value = page.body;
+
+          if (selectedStickerId && !page.stickers.some((s) => s.id === selectedStickerId)) {
+            selectedStickerId = null;
+          }
+
+          renderStickersInto(dom.activeStickerLayer, page.stickers, true);
+          updateStickerInspector();
+          renderLeftSpreadPage();
+          renderCoverDetails();
+
+          const total = book.pages.length;
+          const current = book.currentIndex + 1;
+          dom.activePageNumber.textContent = `Page ${current}`;
+          dom.pageCounterBtn.textContent = `Page ${current} of ${total}`;
+          dom.prevPageBtn.disabled = book.currentIndex === 0;
+          dom.nextPageBtn.setAttribute(
+            "aria-label",
+            book.currentIndex === total - 1 ? "Create next blank page" : "Next page"
+          );
+        }
+
+        /* =========================================================
+           8. 3D PAGE-FLIP NAVIGATION (NEXT / PREVIOUS / JUMP)
+           ========================================================= */
+        function snapshotCurrentPageForFlip() {
+          const page = getCurrentPage();
+          const dateText = escapeHtml(page.date.trim() || "—");
+          const titleText = escapeHtml(page.title.trim() || "Untitled page");
+          const bodySnippet = escapeHtml((page.body || "").slice(0, 260));
+          dom.flipFrontContent.innerHTML = `
+            <div class="preview-header-row">
+              <span>${dateText}</span>
+              <span>${escapeHtml(page.time.trim())}</span>
+            </div>
+            <h2 class="preview-title">${titleText}</h2>
+            <div class="preview-body" style="background:none;">${bodySnippet}</div>
+          `;
+        }
+
+        function playPageFlip(direction, onSwitchState) {
+          if (isFlipping) return;
+          isFlipping = true;
+          selectedStickerId = null;
+
+          if (direction === "next") {
+            // Snapshot outgoing page before advancing
+            snapshotCurrentPageForFlip();
+            onSwitchState();
+          } else {
+            // Switch first so incoming page lands seamlessly at rotateY(0deg)
+            onSwitchState();
+            snapshotCurrentPageForFlip();
+          }
+
+          dom.flipOverlay.classList.remove("flip-next", "flip-prev");
+          dom.flipOverlay.removeAttribute("hidden");
+
+          renderCurrentPages();
+          persistImmediate();
+
+          // Force reflow to restart CSS keyframe cleanly
+          void dom.flipOverlay.offsetWidth;
+          dom.flipOverlay.classList.add(direction === "next" ? "flip-next" : "flip-prev");
+
+          const duration = prefersReducedMotion() ? 220 : 800;
+          setTimeout(() => {
+            dom.flipOverlay.setAttribute("hidden", "");
+            dom.flipOverlay.classList.remove("flip-next", "flip-prev");
+            isFlipping = false;
+          }, duration);
+        }
+
+        function goToNextPage() {
+          if (isFlipping) return;
+          const book = getActiveBook();
+          playPageFlip("next", () => {
+            if (book.currentIndex < book.pages.length - 1) {
+              book.currentIndex += 1;
+            } else {
+              book.pages.push(createBlankPage());
+              book.currentIndex = book.pages.length - 1;
+            }
+          });
+        }
+
+        function goToPreviousPage() {
+          const book = getActiveBook();
+          if (isFlipping || book.currentIndex === 0) return;
+          playPageFlip("prev", () => {
+            book.currentIndex -= 1;
+          });
+        }
+
+        function jumpToPage(targetIndex) {
+          const book = getActiveBook();
+          if (isFlipping || targetIndex < 0 || targetIndex >= book.pages.length) return;
+          if (targetIndex === book.currentIndex) return;
+          const direction = targetIndex > book.currentIndex ? "next" : "prev";
+          playPageFlip(direction, () => {
+            book.currentIndex = targetIndex;
+          });
+        }
+
+        /* =========================================================
+           9. STICKER TRAY, DRAG, PINCH & SLIDER RESIZE
+           ========================================================= */
+        function buildStickerTray() {
+          dom.stickerTrayList.innerHTML = "";
+          const filtered =
+            activeStickerCategory === "all"
+              ? STICKER_DEFS
+              : STICKER_DEFS.filter((def) => def.category === activeStickerCategory);
+
+          filtered.forEach((def) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "sticker-tray-btn";
+            btn.setAttribute("aria-label", "Add " + def.label);
+            btn.title = def.label;
+            btn.innerHTML = def.svg;
+            btn.addEventListener("click", () => {
+              addStickerToCurrentPage(def.id);
+            });
+            dom.stickerTrayList.appendChild(btn);
+          });
+        }
+
+        function bindStickerCategoryTabs() {
+          dom.stickerCategories.querySelectorAll(".sticker-cat-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              activeStickerCategory = btn.dataset.category || "all";
+              dom.stickerCategories.querySelectorAll(".sticker-cat-btn").forEach((other) => {
+                other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+              });
+              buildStickerTray();
+            });
+          });
+        }
+
+        function addStickerToCurrentPage(typeId) {
+          const page = getCurrentPage();
+          const offset = (page.stickers.length % 5) * 6;
+          const newSticker = {
+            id: createId(),
+            type: typeId,
+            x: 42 + offset,
+            y: 38 + offset,
+            size: 84,
+            rotation: 0,
+          };
+          page.stickers.push(newSticker);
+          selectedStickerId = newSticker.id;
+          renderStickersInto(dom.activeStickerLayer, page.stickers, true);
+          updateStickerInspector();
+          scheduleAutosave();
+        }
+
+        function selectSticker(stickerId) {
+          selectedStickerId = stickerId;
+          dom.activeStickerLayer.querySelectorAll(".placed-sticker").forEach((el) => {
+            el.classList.toggle("is-selected", el.dataset.stickerId === stickerId);
+          });
+          updateStickerInspector();
+        }
+
+        function deselectSticker() {
+          if (!selectedStickerId) return;
+          selectedStickerId = null;
+          dom.activeStickerLayer.querySelectorAll(".placed-sticker").forEach((el) => {
+            el.classList.remove("is-selected");
+          });
+          updateStickerInspector();
+        }
+
+        function attachStickerInteractions(el, handleEl, stickerId) {
+          const pointers = new Map();
+          let dragStart = null;
+          let pinchStart = null;
+          let rotateDrag = null;
+
+          // Direct 360-degree drag rotation via top handle
+          handleEl.addEventListener("pointerdown", (e) => {
+            e.stopPropagation();
+            selectSticker(stickerId);
+            handleEl.setPointerCapture(e.pointerId);
+            const rect = el.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            const page = getCurrentPage();
+            const sticker = page.stickers.find((s) => s.id === stickerId);
+            if (!sticker) return;
+            const startPointerAngle = (Math.atan2(e.clientY - centerY, e.clientX - centerX) * 180) / Math.PI;
+            rotateDrag = {
+              pointerId: e.pointerId,
+              centerX,
+              centerY,
+              startPointerAngle,
+              startRotation: sticker.rotation || 0,
+            };
+          });
+
+          handleEl.addEventListener("pointermove", (e) => {
+            if (!rotateDrag || rotateDrag.pointerId !== e.pointerId) return;
+            e.stopPropagation();
+            const page = getCurrentPage();
+            const sticker = page.stickers.find((s) => s.id === stickerId);
+            if (!sticker) return;
+            const currentAngle =
+              (Math.atan2(e.clientY - rotateDrag.centerY, e.clientX - rotateDrag.centerX) * 180) / Math.PI;
+            const nextRot = normalizeAngle(rotateDrag.startRotation + (currentAngle - rotateDrag.startPointerAngle));
+            sticker.rotation = nextRot;
+            applyStickerTransform(el, sticker);
+            dom.stickerRotateInput.value = String(nextRot);
+            dom.stickerRotateValue.textContent = nextRot + "°";
+            scheduleAutosave();
+          });
+
+          function endRotateDrag(e) {
+            if (rotateDrag && rotateDrag.pointerId === e.pointerId) {
+              rotateDrag = null;
+            }
+          }
+
+          handleEl.addEventListener("pointerup", endRotateDrag);
+          handleEl.addEventListener("pointercancel", endRotateDrag);
+
+          // Body drag, two-finger pinch resize, and two-finger 360-degree twist
+          el.addEventListener("pointerdown", (e) => {
+            if (e.target === handleEl || handleEl.contains(e.target)) return;
+            e.stopPropagation();
+            selectSticker(stickerId);
+            el.setPointerCapture(e.pointerId);
+            pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+            const page = getCurrentPage();
+            const sticker = page.stickers.find((s) => s.id === stickerId);
+            if (!sticker) return;
+
+            if (pointers.size === 1) {
+              const rect = dom.activeStickerLayer.getBoundingClientRect();
+              dragStart = {
+                clientX: e.clientX,
+                clientY: e.clientY,
+                startX: sticker.x,
+                startY: sticker.y,
+                width: rect.width || 1,
+                height: rect.height || 1,
+              };
+              pinchStart = null;
+            } else if (pointers.size === 2) {
+              const pts = Array.from(pointers.values());
+              const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+              const angle = (Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x) * 180) / Math.PI;
+              pinchStart = {
+                distance: Math.max(dist, 1),
+                startSize: sticker.size,
+                startAngle: angle,
+                startRotation: sticker.rotation || 0,
+              };
+              dragStart = null;
+            }
+          });
+
+          el.addEventListener("pointermove", (e) => {
+            if (!pointers.has(e.pointerId)) return;
+            pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+            const page = getCurrentPage();
+            const sticker = page.stickers.find((s) => s.id === stickerId);
+            if (!sticker) return;
+
+            if (pointers.size === 2 && pinchStart) {
+              const pts = Array.from(pointers.values());
+              const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+              const angle = (Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x) * 180) / Math.PI;
+              const nextSize = Math.max(44, Math.min(160, pinchStart.startSize * (dist / pinchStart.distance)));
+              const nextRot = normalizeAngle(pinchStart.startRotation + (angle - pinchStart.startAngle));
+              sticker.size = Math.round(nextSize);
+              sticker.rotation = nextRot;
+              el.style.width = sticker.size + "px";
+              el.style.height = sticker.size + "px";
+              applyStickerTransform(el, sticker);
+              dom.stickerSizeInput.value = String(sticker.size);
+              dom.stickerRotateInput.value = String(nextRot);
+              dom.stickerRotateValue.textContent = nextRot + "°";
+              scheduleAutosave();
+            } else if (pointers.size === 1 && dragStart) {
+              const dxPct = ((e.clientX - dragStart.clientX) / dragStart.width) * 100;
+              const dyPct = ((e.clientY - dragStart.clientY) / dragStart.height) * 100;
+              sticker.x = Math.max(8, Math.min(92, dragStart.startX + dxPct));
+              sticker.y = Math.max(10, Math.min(90, dragStart.startY + dyPct));
+              el.style.left = sticker.x + "%";
+              el.style.top = sticker.y + "%";
+              scheduleAutosave();
+            }
+          });
+
+          function releasePointer(e) {
+            pointers.delete(e.pointerId);
+            if (pointers.size < 2) pinchStart = null;
+            if (pointers.size === 0) dragStart = null;
+          }
+
+          el.addEventListener("pointerup", releasePointer);
+          el.addEventListener("pointercancel", releasePointer);
+
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Delete" || e.key === "Backspace") {
+              e.preventDefault();
+              removeSelectedSticker();
+            } else if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              const page = getCurrentPage();
+              const sticker = page.stickers.find((s) => s.id === stickerId);
+              if (!sticker) return;
+              sticker.rotation = normalizeAngle((sticker.rotation || 0) - 15);
+              applyStickerTransform(el, sticker);
+              updateStickerInspector();
+              scheduleAutosave();
+            } else if (e.key === "ArrowRight") {
+              e.preventDefault();
+              const page = getCurrentPage();
+              const sticker = page.stickers.find((s) => s.id === stickerId);
+              if (!sticker) return;
+              sticker.rotation = normalizeAngle((sticker.rotation || 0) + 15);
+              applyStickerTransform(el, sticker);
+              updateStickerInspector();
+              scheduleAutosave();
+            }
+          });
+        }
+
+        function removeSelectedSticker() {
+          if (!selectedStickerId) return;
+          const page = getCurrentPage();
+          page.stickers = page.stickers.filter((s) => s.id !== selectedStickerId);
+          selectedStickerId = null;
+          renderStickersInto(dom.activeStickerLayer, page.stickers, true);
+          updateStickerInspector();
+          scheduleAutosave();
+        }
+
+        /* =========================================================
+           10. BOOKS, COLLECTION, MODALS, EXPORT & IMPORT
+           ========================================================= */
+        function renderStickerPicker(container, selectedId, onSelect) {
+          container.innerHTML = "";
+          COVER_STICKER_IDS.forEach((stickerId) => {
+            const def = STICKER_DEFS.find((s) => s.id === stickerId);
+            if (!def) return;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "sticker-pick-btn";
+            btn.setAttribute("aria-pressed", stickerId === selectedId ? "true" : "false");
+            btn.setAttribute("aria-label", def.label);
+            btn.innerHTML = def.svg;
+            btn.addEventListener("click", () => {
+              onSelect(stickerId);
+              container.querySelectorAll(".sticker-pick-btn").forEach((other) => {
+                other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+              });
+            });
+            container.appendChild(btn);
+          });
+        }
+
+        function switchToBook(bookId, openBookIfClosed = true) {
+          const target = getBookById(bookId);
+          if (!target) return;
+          clearTimeout(saveTimer);
+          state.activeBookId = target.id;
+          selectedStickerId = null;
+          persistImmediate();
+          renderCoverDetails();
+          if (isOpen) {
+            renderCurrentPages();
+          } else if (openBookIfClosed) {
+            openDiaryBook();
+          }
+          showToast(`Opened “${target.name}”.`);
+        }
+
+        function openNewBookModal(returnFocusEl = dom.newBookBtn) {
+          dom.newBookModal.dataset.returnFocusId = returnFocusEl && returnFocusEl.id ? returnFocusEl.id : "";
+          const defaultIdx = state.books.length % COVER_STICKER_IDS.length;
+          newBookStickerChoice = COVER_STICKER_IDS[defaultIdx];
+          dom.newBookNameInput.value = "";
+          renderStickerPicker(dom.newBookStickerGrid, newBookStickerChoice, (chosen) => {
+            newBookStickerChoice = chosen;
+          });
+          dom.newBookModal.removeAttribute("hidden");
+          dom.newBookNameInput.focus();
+        }
+
+        function closeNewBookModal() {
+          dom.newBookModal.setAttribute("hidden", "");
+          const returnId = dom.newBookModal.dataset.returnFocusId;
+          const target = returnId ? document.getElementById(returnId) : dom.newBookBtn;
+          if (target && typeof target.focus === "function" && !target.closest("[hidden]")) {
+            target.focus();
+          } else {
+            dom.newBookBtn.focus();
+          }
+        }
+
+        function handleCreateNewBook(e) {
+          e.preventDefault();
+          const rawName = dom.newBookNameInput.value.trim();
+          const name = rawName || `Book ${state.books.length + 1}`;
+          const newBook = createBlankBook(name, newBookStickerChoice);
+          clearTimeout(saveTimer);
+          state.books.push(newBook);
+          state.activeBookId = newBook.id;
+          selectedStickerId = null;
+          persistImmediate();
+          renderCoverDetails();
+          dom.newBookModal.setAttribute("hidden", "");
+          if (!dom.collectionModal.hasAttribute("hidden")) {
+            dom.collectionModal.setAttribute("hidden", "");
+          }
+          if (isOpen) {
+            renderCurrentPages();
+            dom.pageTitleInput.focus();
+          } else {
+            openDiaryBook();
+          }
+          showToast(`Created “${newBook.name}”.`);
+        }
+
+        let renameReturnFocusEl = null;
+        function openRenameBookModal(bookId, triggerEl = null) {
+          const book = getBookById(bookId);
+          if (!book) return;
+          renameTargetBookId = book.id;
+          renameBookStickerChoice = book.coverSticker || "bear";
+          renameReturnFocusEl = triggerEl;
+          dom.renameBookInput.value = book.name;
+          renderStickerPicker(dom.renameBookStickerGrid, renameBookStickerChoice, (chosen) => {
+            renameBookStickerChoice = chosen;
+          });
+          dom.renameBookModal.removeAttribute("hidden");
+          dom.renameBookInput.focus();
+          dom.renameBookInput.select();
+        }
+
+        function closeRenameBookModal() {
+          dom.renameBookModal.setAttribute("hidden", "");
+          if (renameReturnFocusEl && typeof renameReturnFocusEl.focus === "function" && !renameReturnFocusEl.closest("[hidden]")) {
+            renameReturnFocusEl.focus();
+          } else {
+            dom.collectionBtn.focus();
+          }
+          renameReturnFocusEl = null;
+        }
+
+        function handleSaveBookRename(e) {
+          e.preventDefault();
+          const book = getBookById(renameTargetBookId);
+          if (!book) {
+            closeRenameBookModal();
+            return;
+          }
+          const rawName = dom.renameBookInput.value.trim();
+          if (!rawName) {
+            dom.renameBookInput.focus();
+            showToast("Please enter a name for this book.");
+            return;
+          }
+          book.name = rawName.slice(0, 48);
+          book.coverSticker = renameBookStickerChoice;
+          persistImmediate();
+          renderCoverDetails();
+          if (isOpen) {
+            renderLeftSpreadPage();
+          }
+          if (!dom.collectionModal.hasAttribute("hidden")) {
+            renderCollectionList();
+          }
+          dom.renameBookModal.setAttribute("hidden", "");
+          if (renameReturnFocusEl && typeof renameReturnFocusEl.focus === "function" && !renameReturnFocusEl.closest("[hidden]")) {
+            renameReturnFocusEl.focus();
+          }
+          renameReturnFocusEl = null;
+          showToast(`Renamed to “${book.name}”.`);
+        }
+
+        function renderCollectionList() {
+          const totalBooks = state.books.length;
+          dom.collectionCountMeta.textContent = `${totalBooks} ${totalBooks === 1 ? "book" : "books"} saved on this device`;
+          dom.collectionList.innerHTML = "";
+
+          state.books.forEach((book) => {
+            const isActive = book.id === state.activeBookId;
+            const emblem = STICKER_DEFS.find((s) => s.id === book.coverSticker) || STICKER_DEFS[0];
+            const pageCount = book.pages.length;
+
+            const li = document.createElement("li");
+            li.className = "collection-item" + (isActive ? " is-active" : "");
+
+            const thumb = document.createElement("div");
+            thumb.className = "collection-thumb";
+            thumb.setAttribute("aria-hidden", "true");
+            thumb.innerHTML = emblem.svg;
+
+            const info = document.createElement("div");
+            info.className = "collection-item-info";
+
+            const titleEl = document.createElement("div");
+            titleEl.className = "collection-item-title";
+            titleEl.textContent = book.name;
+
+            const metaEl = document.createElement("div");
+            metaEl.className = "collection-item-meta";
+            const countText = `${pageCount} ${pageCount === 1 ? "page" : "pages"}`;
+            metaEl.textContent = isActive ? `${countText} · Current` : countText;
+
+            info.appendChild(titleEl);
+            info.appendChild(metaEl);
+
+            const actions = document.createElement("div");
+            actions.className = "collection-item-actions";
+
+            const openBtn = document.createElement("button");
+            openBtn.type = "button";
+            openBtn.className = "collection-action-btn is-primary";
+            openBtn.textContent = isActive && isOpen ? "Reading" : "Open";
+            openBtn.disabled = isActive && isOpen;
+            openBtn.setAttribute("aria-label", `Open ${book.name}`);
+            openBtn.addEventListener("click", () => {
+              closeCollectionModal(false);
+              switchToBook(book.id, true);
+            });
+
+            const renameBtn = document.createElement("button");
+            renameBtn.type = "button";
+            renameBtn.className = "collection-action-btn";
+            renameBtn.textContent = "Rename";
+            renameBtn.setAttribute("aria-label", `Rename ${book.name}`);
+            renameBtn.addEventListener("click", () => {
+              openRenameBookModal(book.id, renameBtn);
+            });
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.type = "button";
+            deleteBtn.className = "collection-action-btn is-danger";
+            deleteBtn.textContent = "Delete";
+            deleteBtn.disabled = state.books.length <= 1;
+            deleteBtn.title = state.books.length <= 1 ? "Keep at least one book" : `Delete ${book.name}`;
+            deleteBtn.setAttribute("aria-label", `Delete ${book.name}`);
+            deleteBtn.addEventListener("click", () => {
+              openDeleteBookModal(book.id);
+            });
+
+            actions.appendChild(openBtn);
+            actions.appendChild(renameBtn);
+            actions.appendChild(deleteBtn);
+
+            li.appendChild(thumb);
+            li.appendChild(info);
+            li.appendChild(actions);
+            dom.collectionList.appendChild(li);
+          });
+        }
+
+        function openCollectionModal() {
+          clearTimeout(saveTimer);
+          persistImmediate();
+          renderCollectionList();
+          dom.collectionModal.removeAttribute("hidden");
+          dom.closeCollectionBtn.focus();
+        }
+
+        function closeCollectionModal(restoreFocus = true) {
+          dom.collectionModal.setAttribute("hidden", "");
+          if (restoreFocus) {
+            dom.collectionBtn.focus();
+          }
+        }
+
+        function openDeleteBookModal(bookId) {
+          const book = getBookById(bookId);
+          if (!book || state.books.length <= 1) return;
+          deleteTargetBookId = book.id;
+          dom.deleteBookModalTitle.textContent = `Delete “${book.name}”?`;
+          dom.deleteBookModal.removeAttribute("hidden");
+          dom.cancelDeleteBookBtn.focus();
+        }
+
+        function closeDeleteBookModal() {
+          dom.deleteBookModal.setAttribute("hidden", "");
+          deleteTargetBookId = null;
+          if (!dom.collectionModal.hasAttribute("hidden")) {
+            dom.closeCollectionBtn.focus();
+          }
+        }
+
+        function confirmDeleteBook() {
+          if (state.books.length <= 1 || !deleteTargetBookId) {
+            closeDeleteBookModal();
+            return;
+          }
+          const removed = getBookById(deleteTargetBookId);
+          state.books = state.books.filter((b) => b.id !== deleteTargetBookId);
+          if (state.activeBookId === deleteTargetBookId) {
+            state.activeBookId = state.books[0].id;
+            selectedStickerId = null;
+          }
+          deleteTargetBookId = null;
+          persistImmediate();
+          renderCoverDetails();
+          if (isOpen) {
+            renderCurrentPages();
+          }
+          dom.deleteBookModal.setAttribute("hidden", "");
+          if (!dom.collectionModal.hasAttribute("hidden")) {
+            renderCollectionList();
+            dom.closeCollectionBtn.focus();
+          }
+          if (removed) {
+            showToast(`Deleted “${removed.name}”.`);
+          }
+        }
+
+        function openDeleteModal() {
+          dom.deleteModal.removeAttribute("hidden");
+          dom.cancelDeleteBtn.focus();
+        }
+
+        function closeDeleteModal() {
+          dom.deleteModal.setAttribute("hidden", "");
+          dom.deletePageBtn.focus();
+        }
+
+        function confirmDeleteCurrentPage() {
+          const book = getActiveBook();
+          if (book.pages.length === 1) {
+            book.pages = [createBlankPage()];
+            book.currentIndex = 0;
+          } else {
+            book.pages.splice(book.currentIndex, 1);
+            book.currentIndex = Math.min(book.currentIndex, book.pages.length - 1);
+          }
+          selectedStickerId = null;
+          persistImmediate();
+          renderCurrentPages();
+          closeDeleteModal();
+          showToast("Page deleted.");
+        }
+
+        function openIndexModal() {
+          const book = getActiveBook();
+          dom.indexModalList.innerHTML = "";
+          book.pages.forEach((pg, i) => {
+            const li = document.createElement("li");
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "flyleaf-index-btn";
+            if (i === book.currentIndex) btn.setAttribute("aria-current", "page");
+
+            const titleSpan = document.createElement("span");
+            titleSpan.className = "flyleaf-index-title";
+            titleSpan.textContent = pg.title.trim() || "Untitled page";
+
+            const metaSpan = document.createElement("span");
+            metaSpan.className = "flyleaf-index-meta";
+            metaSpan.textContent = pg.date.trim() ? `${pg.date.trim()} · Page ${i + 1}` : `Page ${i + 1}`;
+
+            btn.appendChild(titleSpan);
+            btn.appendChild(metaSpan);
+            btn.addEventListener("click", () => {
+              closeIndexModal();
+              jumpToPage(i);
+            });
+            li.appendChild(btn);
+            dom.indexModalList.appendChild(li);
+          });
+          dom.indexModal.removeAttribute("hidden");
+          dom.closeIndexModalBtn.focus();
+        }
+
+        function closeIndexModal() {
+          dom.indexModal.setAttribute("hidden", "");
+          dom.pageCounterBtn.focus();
+        }
+
+        function exportDiaryJson() {
+          persistImmediate();
+          const activeBook = getActiveBook();
+          const payload = {
+            app: "Hearth",
+            version: 2,
+            exported: new Date().toISOString(),
+            theme: state.theme,
+            activeBookId: activeBook.id,
+            books: state.books,
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const anchor = document.createElement("a");
+          anchor.href = url;
+          anchor.download = "hearth-diary.json";
+          document.body.appendChild(anchor);
+          anchor.click();
+          anchor.remove();
+          URL.revokeObjectURL(url);
+          showToast("Exported Hearth backup.");
+        }
+
+        function handleImportFile(file) {
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || ""));
+              if (!parsed || typeof parsed !== "object") {
+                showToast("Couldn’t read that file—please choose a valid Hearth JSON backup.");
+                return;
+              }
+
+              if (Array.isArray(parsed.books) && parsed.books.length > 0) {
+                state.books = parsed.books.map((b, i) => sanitizeBook(b, i));
+                state.activeBookId = state.books.some((b) => b.id === parsed.activeBookId)
+                  ? parsed.activeBookId
+                  : state.books[0].id;
+                if (parsed.theme && THEMES.some((t) => t.id === parsed.theme)) {
+                  applyTheme(parsed.theme, false);
+                }
+                selectedStickerId = null;
+                persistImmediate();
+                renderCoverDetails();
+                if (isOpen) {
+                  renderCurrentPages();
+                }
+                showToast(
+                  `Imported ${state.books.length} ${state.books.length === 1 ? "book" : "books"}.`
+                );
+                return;
+              }
+
+              if (Array.isArray(parsed.pages) && parsed.pages.length > 0) {
+                const importedBook = sanitizeBook(
+                  {
+                    name: typeof parsed.bookName === "string" ? parsed.bookName : "Imported Book",
+                    coverSticker: parsed.coverSticker || "bear",
+                    currentIndex: 0,
+                    pages: parsed.pages,
+                  },
+                  state.books.length
+                );
+
+                const firstBook = state.books[0];
+                const isSingleEmptyBook =
+                  state.books.length === 1 &&
+                  firstBook.pages.length === 1 &&
+                  !firstBook.pages[0].title &&
+                  !firstBook.pages[0].body &&
+                  !firstBook.pages[0].date &&
+                  firstBook.pages[0].stickers.length === 0;
+
+                if (isSingleEmptyBook) {
+                  state.books = [importedBook];
+                } else {
+                  state.books.push(importedBook);
+                }
+                state.activeBookId = importedBook.id;
+                if (parsed.theme && THEMES.some((t) => t.id === parsed.theme)) {
+                  applyTheme(parsed.theme, false);
+                }
+                selectedStickerId = null;
+                persistImmediate();
+                renderCoverDetails();
+                if (isOpen) {
+                  renderCurrentPages();
+                }
+                showToast(
+                  `Imported ${importedBook.pages.length} ${importedBook.pages.length === 1 ? "page" : "pages"} into “${importedBook.name}”.`
+                );
+                return;
+              }
+
+              showToast("Couldn’t read that file—please choose a valid Hearth JSON backup.");
+            } catch {
+              showToast("Couldn’t read that file—please choose a valid Hearth JSON backup.");
+            }
+          };
+          reader.readAsText(file);
+        }
+
+        /* =========================================================
+           11. EVENT LISTENERS & INITIALIZATION
+           ========================================================= */
+        function bindEvents() {
+          dom.openBookBtn.addEventListener("click", openDiaryBook);
+          dom.closeBookBtn.addEventListener("click", closeDiaryBook);
+          dom.coverRenameBtn.addEventListener("click", () => {
+            openRenameBookModal(getActiveBook().id, dom.coverRenameBtn);
+          });
+
+          dom.newBookBtn.addEventListener("click", () => openNewBookModal(dom.newBookBtn));
+          dom.collectionNewBookBtn.addEventListener("click", () => openNewBookModal(dom.collectionNewBookBtn));
+          dom.cancelNewBookBtn.addEventListener("click", closeNewBookModal);
+          dom.newBookForm.addEventListener("submit", handleCreateNewBook);
+          dom.newBookModal.addEventListener("click", (e) => {
+            if (e.target === dom.newBookModal) closeNewBookModal();
+          });
+
+          dom.cancelRenameBookBtn.addEventListener("click", closeRenameBookModal);
+          dom.renameBookForm.addEventListener("submit", handleSaveBookRename);
+          dom.renameBookModal.addEventListener("click", (e) => {
+            if (e.target === dom.renameBookModal) closeRenameBookModal();
+          });
+
+          dom.collectionBtn.addEventListener("click", openCollectionModal);
+          dom.closeCollectionBtn.addEventListener("click", () => closeCollectionModal(true));
+          dom.collectionModal.addEventListener("click", (e) => {
+            if (e.target === dom.collectionModal) closeCollectionModal(true);
+          });
+
+          dom.cancelDeleteBookBtn.addEventListener("click", closeDeleteBookModal);
+          dom.confirmDeleteBookBtn.addEventListener("click", confirmDeleteBook);
+          dom.deleteBookModal.addEventListener("click", (e) => {
+            if (e.target === dom.deleteBookModal) closeDeleteBookModal();
+          });
+
+          dom.paletteBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            toggleThemeMenu();
+          });
+
+          document.addEventListener("click", (e) => {
+            if (!dom.themeMenu.hasAttribute("hidden") && !e.target.closest(".palette-wrapper")) {
+              closeThemeMenu();
+            }
+            if (isOpen && !e.target.closest(".placed-sticker") && !e.target.closest("#stickerInspector")) {
+              deselectSticker();
+            }
+          });
+
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+              if (!dom.deleteBookModal.hasAttribute("hidden")) closeDeleteBookModal();
+              else if (!dom.renameBookModal.hasAttribute("hidden")) closeRenameBookModal();
+              else if (!dom.newBookModal.hasAttribute("hidden")) closeNewBookModal();
+              else if (!dom.collectionModal.hasAttribute("hidden")) closeCollectionModal(true);
+              else if (!dom.deleteModal.hasAttribute("hidden")) closeDeleteModal();
+              else if (!dom.exitModal.hasAttribute("hidden")) closeExitModal();
+              else if (!dom.indexModal.hasAttribute("hidden")) closeIndexModal();
+              else if (!dom.themeMenu.hasAttribute("hidden")) closeThemeMenu();
+              else deselectSticker();
+            }
+          });
+
+          dom.saveNowBtn.addEventListener("click", () => {
+            clearTimeout(saveTimer);
+            persistImmediate();
+            showSavedIndicator();
+            showToast("Entry saved.");
+          });
+
+          dom.toggleStickersBtn.addEventListener("click", () => {
+            const isHidden = dom.stickerDrawer.hasAttribute("hidden");
+            if (isHidden) {
+              dom.stickerDrawer.removeAttribute("hidden");
+              dom.toggleStickersBtn.setAttribute("aria-expanded", "true");
+              dom.toggleStickersBtn.classList.add("is-active");
+            } else {
+              dom.stickerDrawer.setAttribute("hidden", "");
+              dom.toggleStickersBtn.setAttribute("aria-expanded", "false");
+              dom.toggleStickersBtn.classList.remove("is-active");
+            }
+          });
+
+          dom.stickerSizeInput.addEventListener("input", () => {
+            if (!selectedStickerId) return;
+            const page = getCurrentPage();
+            const sticker = page.stickers.find((s) => s.id === selectedStickerId);
+            if (!sticker) return;
+            sticker.size = Number(dom.stickerSizeInput.value);
+            const el = dom.activeStickerLayer.querySelector(`[data-sticker-id="${selectedStickerId}"]`);
+            if (el) {
+              el.style.width = sticker.size + "px";
+              el.style.height = sticker.size + "px";
+            }
+            scheduleAutosave();
+          });
+
+          dom.stickerRotateInput.addEventListener("input", () => {
+            if (!selectedStickerId) return;
+            const page = getCurrentPage();
+            const sticker = page.stickers.find((s) => s.id === selectedStickerId);
+            if (!sticker) return;
+            const angle = normalizeAngle(dom.stickerRotateInput.value);
+            sticker.rotation = angle;
+            dom.stickerRotateValue.textContent = angle + "°";
+            const el = dom.activeStickerLayer.querySelector(`[data-sticker-id="${selectedStickerId}"]`);
+            if (el) {
+              applyStickerTransform(el, sticker);
+            }
+            scheduleAutosave();
+          });
+
+          dom.removeStickerBtn.addEventListener("click", removeSelectedSticker);
+
+          // Page field input autosave (500ms debounce)
+          dom.pageDateInput.addEventListener("input", () => {
+            const book = getActiveBook();
+            getCurrentPage().date = dom.pageDateInput.value;
+            if (book.currentIndex === 0) renderLeftSpreadPage();
+            scheduleAutosave();
+          });
+
+          dom.pageTimeInput.addEventListener("input", () => {
+            getCurrentPage().time = dom.pageTimeInput.value;
+            scheduleAutosave();
+          });
+
+          dom.pageTitleInput.addEventListener("input", () => {
+            const book = getActiveBook();
+            getCurrentPage().title = dom.pageTitleInput.value;
+            if (book.currentIndex === 0) renderLeftSpreadPage();
+            scheduleAutosave();
+          });
+
+          dom.pageBodyInput.addEventListener("input", () => {
+            getCurrentPage().body = dom.pageBodyInput.value;
+            scheduleAutosave();
+          });
+
+          // Page navigation
+          dom.nextPageBtn.addEventListener("click", goToNextPage);
+          dom.prevPageBtn.addEventListener("click", goToPreviousPage);
+          dom.pageCounterBtn.addEventListener("click", openIndexModal);
+
+          // Delete modal
+          dom.deletePageBtn.addEventListener("click", openDeleteModal);
+          dom.cancelDeleteBtn.addEventListener("click", closeDeleteModal);
+          dom.confirmDeleteBtn.addEventListener("click", confirmDeleteCurrentPage);
+          dom.deleteModal.addEventListener("click", (e) => {
+            if (e.target === dom.deleteModal) closeDeleteModal();
+          });
+
+          // Exit modal & exited screen
+          function openExitModal() {
+            clearTimeout(saveTimer);
+            persistImmediate();
+            dom.exitModal.removeAttribute("hidden");
+            dom.cancelExitBtn.focus();
+          }
+
+          function closeExitModal() {
+            dom.exitModal.setAttribute("hidden", "");
+            dom.exitAppBtn.focus();
+          }
+
+          function confirmExitApplication() {
+            clearTimeout(saveTimer);
+            persistImmediate();
+            closeThemeMenu();
+            dom.exitModal.setAttribute("hidden", "");
+            closeDiaryBook();
+            dom.closedCoverView.setAttribute("hidden", "");
+            dom.topBar.setAttribute("hidden", "");
+            const moon = STICKER_DEFS.find((s) => s.id === "moon-stars") || STICKER_DEFS[0];
+            dom.exitEmblem.innerHTML = moon.svg;
+            dom.exitScreen.removeAttribute("hidden");
+            dom.reopenAppBtn.focus();
+            try {
+              window.close();
+            } catch {
+              // Browsers block script-closing user-opened tabs; exit screen remains active.
+            }
+          }
+
+          function reopenApplication() {
+            dom.exitScreen.setAttribute("hidden", "");
+            dom.topBar.removeAttribute("hidden");
+            renderCoverDetails();
+            dom.closedCoverView.removeAttribute("hidden");
+            dom.openBookBtn.focus();
+          }
+
+          dom.exitAppBtn.addEventListener("click", openExitModal);
+          dom.cancelExitBtn.addEventListener("click", closeExitModal);
+          dom.confirmExitBtn.addEventListener("click", confirmExitApplication);
+          dom.exitModal.addEventListener("click", (e) => {
+            if (e.target === dom.exitModal) closeExitModal();
+          });
+          dom.reopenAppBtn.addEventListener("click", reopenApplication);
+
+          // Index modal
+          dom.closeIndexModalBtn.addEventListener("click", closeIndexModal);
+          dom.indexModal.addEventListener("click", (e) => {
+            if (e.target === dom.indexModal) closeIndexModal();
+          });
+
+          // Export & Import
+          dom.exportBtn.addEventListener("click", exportDiaryJson);
+          dom.importBtn.addEventListener("click", () => {
+            dom.importFileInput.value = "";
+            dom.importFileInput.click();
+          });
+          dom.importFileInput.addEventListener("change", () => {
+            const file = dom.importFileInput.files && dom.importFileInput.files[0];
+            handleImportFile(file);
+          });
+        }
+
+        function init() {
+          applyTheme(state.theme, false);
+          buildThemeMenu();
+          buildStickerTray();
+          bindStickerCategoryTabs();
+          renderCoverDetails();
+          bindEvents();
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>
