@@ -1506,11 +1506,23 @@
         color: var(--ink-color);
         border: 1px solid var(--border-subtle);
         border-radius: 22px;
-        padding: 24px;
+        padding: 20px;
         box-shadow: var(--shadow-popover);
         display: flex;
         flex-direction: column;
         gap: 14px;
+      }
+
+      @media (min-width: 480px) {
+        .modal-card {
+          padding: 24px;
+        }
+      }
+
+      #newBookModal,
+      #renameBookModal,
+      #deleteBookModal {
+        z-index: 110;
       }
 
       .modal-title {
@@ -1720,8 +1732,9 @@
 
       .collection-item {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 12px;
+        gap: 10px 12px;
         padding: 10px 12px;
         border-radius: 16px;
         border: 1px solid var(--border-subtle);
@@ -1753,7 +1766,7 @@
       }
 
       .collection-item-info {
-        flex: 1 1 auto;
+        flex: 1 1 140px;
         min-width: 0;
         display: flex;
         flex-direction: column;
@@ -1778,8 +1791,10 @@
       .collection-item-actions {
         display: flex;
         align-items: center;
-        gap: 4px;
+        justify-content: flex-end;
+        gap: 6px;
         flex-shrink: 0;
+        margin-left: auto;
       }
 
       .collection-action-btn {
@@ -1839,7 +1854,7 @@
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.2s ease, transform 0.2s ease;
-        z-index: 120;
+        z-index: 130;
         max-width: calc(100vw - 32px);
         text-align: center;
       }
@@ -2370,6 +2385,21 @@
       </main>
     </div>
 
+    <!-- === BOOK COLLECTION MODAL === -->
+    <div id="collectionModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="collectionModalTitle" hidden>
+      <div class="modal-card modal-card-wide">
+        <div class="collection-header-row">
+          <h2 id="collectionModalTitle" class="modal-title">Book Collection</h2>
+          <button type="button" id="collectionNewBookBtn" class="collection-action-btn is-primary">+ New Book</button>
+        </div>
+        <p id="collectionCountMeta" class="modal-text">1 book saved on this device</p>
+        <ul id="collectionList" class="collection-list"></ul>
+        <div class="modal-actions">
+          <button type="button" id="closeCollectionBtn" class="modal-btn">Close</button>
+        </div>
+      </div>
+    </div>
+
     <!-- === NEW BOOK MODAL === -->
     <div id="newBookModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="newBookModalTitle" hidden>
       <form id="newBookForm" class="modal-card">
@@ -2421,21 +2451,6 @@
           <button type="submit" id="confirmRenameBookBtn" class="modal-btn modal-btn-primary">Save</button>
         </div>
       </form>
-    </div>
-
-    <!-- === BOOK COLLECTION MODAL === -->
-    <div id="collectionModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="collectionModalTitle" hidden>
-      <div class="modal-card modal-card-wide">
-        <div class="collection-header-row">
-          <h2 id="collectionModalTitle" class="modal-title">Book Collection</h2>
-          <button type="button" id="collectionNewBookBtn" class="collection-action-btn is-primary">+ New Book</button>
-        </div>
-        <p id="collectionCountMeta" class="modal-text">1 book saved on this device</p>
-        <ul id="collectionList" class="collection-list"></ul>
-        <div class="modal-actions">
-          <button type="button" id="closeCollectionBtn" class="modal-btn">Close</button>
-        </div>
-      </div>
     </div>
 
     <!-- === DELETE BOOK CONFIRMATION MODAL === -->
@@ -3120,6 +3135,8 @@
         let selectedStickerId = null;
         let activeStickerCategory = "all";
         let saveTimer = null;
+        let openBookTimer = null;
+        let flipTimer = null;
         let statusHideTimer = null;
         let toastTimer = null;
         let newBookStickerChoice = "bear";
@@ -3375,13 +3392,24 @@
           renderBrandBookName();
         }
 
+        function resetFlipOverlay() {
+          clearTimeout(flipTimer);
+          flipTimer = null;
+          dom.flipOverlay.setAttribute("hidden", "");
+          dom.flipOverlay.classList.remove("flip-next", "flip-prev");
+          isFlipping = false;
+        }
+
         function openDiaryBook() {
           if (isOpen) return;
           isOpen = true;
+          clearTimeout(openBookTimer);
           dom.bookCover.classList.add("is-opening");
 
           const duration = prefersReducedMotion() ? 220 : 1200;
-          setTimeout(() => {
+          openBookTimer = setTimeout(() => {
+            openBookTimer = null;
+            if (!isOpen) return;
             dom.closedCoverView.setAttribute("hidden", "");
             dom.bookCover.classList.remove("is-opening");
 
@@ -3401,6 +3429,10 @@
         }
 
         function closeDiaryBook() {
+          clearTimeout(openBookTimer);
+          openBookTimer = null;
+          resetFlipOverlay();
+          dom.bookCover.classList.remove("is-opening");
           if (!isOpen) return;
           isOpen = false;
           selectedStickerId = null;
@@ -3644,10 +3676,9 @@
           dom.flipOverlay.classList.add(direction === "next" ? "flip-next" : "flip-prev");
 
           const duration = prefersReducedMotion() ? 220 : 800;
-          setTimeout(() => {
-            dom.flipOverlay.setAttribute("hidden", "");
-            dom.flipOverlay.classList.remove("flip-next", "flip-prev");
-            isFlipping = false;
+          clearTimeout(flipTimer);
+          flipTimer = setTimeout(() => {
+            resetFlipOverlay();
           }, duration);
         }
 
@@ -3949,11 +3980,24 @@
           const target = getBookById(bookId);
           if (!target) return;
           clearTimeout(saveTimer);
+          resetFlipOverlay();
           state.activeBookId = target.id;
           selectedStickerId = null;
           persistImmediate();
           renderCoverDetails();
           if (isOpen) {
+            if (openBookTimer) {
+              clearTimeout(openBookTimer);
+              openBookTimer = null;
+              dom.closedCoverView.setAttribute("hidden", "");
+              dom.bookCover.classList.remove("is-opening");
+              dom.openBookShell.removeAttribute("hidden");
+              dom.saveNowBtn.removeAttribute("hidden");
+              dom.toggleStickersBtn.removeAttribute("hidden");
+              dom.deletePageBtn.removeAttribute("hidden");
+              dom.closeBookBtn.removeAttribute("hidden");
+              dom.openBookShell.classList.add("is-visible");
+            }
             renderCurrentPages();
           } else if (openBookIfClosed) {
             openDiaryBook();
@@ -3990,6 +4034,7 @@
           const name = rawName || `Book ${state.books.length + 1}`;
           const newBook = createBlankBook(name, newBookStickerChoice);
           clearTimeout(saveTimer);
+          resetFlipOverlay();
           state.books.push(newBook);
           state.activeBookId = newBook.id;
           selectedStickerId = null;
@@ -4000,6 +4045,18 @@
             dom.collectionModal.setAttribute("hidden", "");
           }
           if (isOpen) {
+            if (openBookTimer) {
+              clearTimeout(openBookTimer);
+              openBookTimer = null;
+              dom.closedCoverView.setAttribute("hidden", "");
+              dom.bookCover.classList.remove("is-opening");
+              dom.openBookShell.removeAttribute("hidden");
+              dom.saveNowBtn.removeAttribute("hidden");
+              dom.toggleStickersBtn.removeAttribute("hidden");
+              dom.deletePageBtn.removeAttribute("hidden");
+              dom.closeBookBtn.removeAttribute("hidden");
+              dom.openBookShell.classList.add("is-visible");
+            }
             renderCurrentPages();
             dom.pageTitleInput.focus();
           } else {
@@ -4026,8 +4083,15 @@
 
         function closeRenameBookModal() {
           dom.renameBookModal.setAttribute("hidden", "");
-          if (renameReturnFocusEl && typeof renameReturnFocusEl.focus === "function" && !renameReturnFocusEl.closest("[hidden]")) {
+          if (
+            renameReturnFocusEl &&
+            document.contains(renameReturnFocusEl) &&
+            typeof renameReturnFocusEl.focus === "function" &&
+            !renameReturnFocusEl.closest("[hidden]")
+          ) {
             renameReturnFocusEl.focus();
+          } else if (!dom.collectionModal.hasAttribute("hidden")) {
+            dom.closeCollectionBtn.focus();
           } else {
             dom.collectionBtn.focus();
           }
@@ -4054,11 +4118,16 @@
           if (isOpen) {
             renderLeftSpreadPage();
           }
+          dom.renameBookModal.setAttribute("hidden", "");
           if (!dom.collectionModal.hasAttribute("hidden")) {
             renderCollectionList();
-          }
-          dom.renameBookModal.setAttribute("hidden", "");
-          if (renameReturnFocusEl && typeof renameReturnFocusEl.focus === "function" && !renameReturnFocusEl.closest("[hidden]")) {
+            dom.closeCollectionBtn.focus();
+          } else if (
+            renameReturnFocusEl &&
+            document.contains(renameReturnFocusEl) &&
+            typeof renameReturnFocusEl.focus === "function" &&
+            !renameReturnFocusEl.closest("[hidden]")
+          ) {
             renameReturnFocusEl.focus();
           }
           renameReturnFocusEl = null;
@@ -4412,7 +4481,12 @@
             if (!dom.themeMenu.hasAttribute("hidden") && !e.target.closest(".palette-wrapper")) {
               closeThemeMenu();
             }
-            if (isOpen && !e.target.closest(".placed-sticker") && !e.target.closest("#stickerInspector")) {
+            if (
+              isOpen &&
+              !e.target.closest(".placed-sticker") &&
+              !e.target.closest("#stickerDrawer") &&
+              !e.target.closest(".modal-backdrop")
+            ) {
               deselectSticker();
             }
           });
